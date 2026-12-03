@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="cs" data-title-cs="Třídění poptávek v n8n (ukázka)" data-title-en="Sorting inquiries in n8n (demo)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Třídění poptávek v n8n (ukázka)</title>
+<meta name="description" content="Napište zprávu jako zákazník smyšlené firmy a za pár sekund uvidíte, jak ji automatizace v n8n roztřídí: druh, priorita, shrnutí a návrh odpovědi. / Write a message as a customer of a made-up company and see within seconds how an n8n automation sorts it: type, priority, summary and a draft reply.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #000; --ink: #f2f2f2; --muted: #a0a0a0; --line: #262626; --lime: #c6ff3d; --violet: #a98bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 64px; }
+  .tag { color: var(--lime); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); }
+  a { color: var(--lime); }
+  .cta { display: inline-block; margin: 20px 0 4px; padding: 14px 22px; border-radius: 999px; background: var(--lime); color: #000; font-weight: 600; text-decoration: none; }
+  .cta:hover { background: #d8ff7a; }
+  ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .sample { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+  .sample b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .sample q { quotes: none; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { color: var(--muted); margin: 6px 0; }
+  /* Two-language view (no script, so no data-lang): English as secondary text, as the page looked before the switch.
+     With data-lang set, none of this applies and an English text looks exactly like its Czech twin. */
+  html:not([data-lang]) .en { margin-top: 4px; }
+  html:not([data-lang]) .en:where(:not(.muted)) { color: var(--violet); }
+  html:not([data-lang]) h1 .en { display: block; margin-top: 8px; font-size: 16px; line-height: 1.55; font-weight: 400; letter-spacing: normal; }
+  html:not([data-lang]) h2 .en { display: block; font-size: 16px; font-weight: 400; }
+  html:not([data-lang]) :is(li, .muted) > .en { display: block; }
+  html:not([data-lang]) :is(.tag, a, .sample b) > .en::before { content: " / "; }
+  html:not([data-lang]) a > .en { color: inherit; }
+  /* Language switch (lang.js): one language at a time. Without the script there is no data-lang: both show. */
+  html[data-lang="cs"] body [lang="en"]:not(.lang-switch *):not([data-lang-keep]),
+  html[data-lang="en"] body [lang="cs"]:not(.lang-switch *):not([data-lang-keep]) { display: none !important; }
+  html:not([data-lang]) .lang-switch { display: none; }
+  .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 20px; }
+  .lang-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; }
+  .lang-switch a[aria-current="true"] { background: var(--lime); border-color: var(--lime); color: #000; font-weight: 600; }
+</style>
+<script src="/lang.js"></script>
+</head>
+<body>
+<main>
+  <nav class="lang-switch" aria-label="Jazyk / Language"><a href="?lang=cs" hreflang="cs" lang="cs">Česky</a><a href="?lang=en" hreflang="en" lang="en">English</a></nav>
+  <p class="tag"><span lang="cs">Ukázka automatizace</span><span lang="en" class="en">Automation demo</span> · n8n · Claude</p>
+  <h1><span lang="cs">Pošlete zprávu a uvidíte, jak se roztřídí</span><span lang="en" class="en">Send a message, see how it gets sorted</span></h1>
+
+  <p lang="cs">Toto je kontaktní formulář smyšlené firmy Demo s.r.o. Napište jí jako zákazník: poptávku, reklamaci nebo dotaz. Za pár sekund uvidíte, co by z vaší zprávy dostal tým firmy: o jaký druh zprávy jde, jak je naléhavá, shrnutí na jeden řádek a návrh odpovědi.</p>
+  <p lang="en" class="en">This is a contact form for Demo s.r.o., a made-up company. Write to it as a customer would: an order, a complaint or a question. A few seconds later you see what the company's team would get from your message: what kind of message it is, how urgent it is, a one-line summary and a draft reply.</p>
+  <p class="muted" lang="cs">Pište česky nebo anglicky. Formulář se neptá na jméno ani e-mail; nepište je prosím ani do zprávy.</p>
+  <p class="muted en" lang="en">Write in Czech or English. The form asks for no name or e-mail; please leave them out of the message too.</p>
+  <a class="cta" href="/form/poptavka"><span lang="cs">Vyzkoušet formulář</span><span lang="en" class="en">Try the form</span></a>
+
+  <h2><span lang="cs">Jak to vyzkoušet</span><span lang="en" class="en">How to try it</span></h2>
+  <ol>
+    <li><span lang="cs">Otevřete formulář tlačítkem výše.</span><span lang="en" class="en">Open the form with the button above. It is in Czech, so the next steps say what each field means.</span></li>
+    <li><span lang="cs">Do pole „Zpráva“ napište, co potřebujete, nebo zkopírujte některou ze vzorových zpráv níže.</span><span lang="en" class="en">"Zpráva" (message): write what you need, or copy one of the sample messages below.</span></li>
+    <li><span lang="cs">Do pole „IČO“ můžete zadat identifikační číslo firmy, třeba 27082440. Automatizace pak firmu dohledá ve veřejném registru ARES. Pole je nepovinné.</span><span lang="en" class="en">"IČO" (optional): a Czech company's 8-digit ID number, such as 27082440. The automation then looks the company up in ARES, the Czech public business register.</span></li>
+    <li><span lang="cs">Zaškrtněte „Souhlas“ a klikněte na „Odeslat a roztřídit“.</span><span lang="en" class="en">"Souhlas" (consent): tick the box, then click "Odeslat a roztřídit" (send and sort).</span></li>
+  </ol>
+
+  <h2><span lang="cs">Co uvidíte</span><span lang="en" class="en">What you will see</span></h2>
+  <p lang="cs">Výsledek se ukáže hned na další stránce, česky a pod tím anglicky:</p>
+  <p lang="en" class="en">The result appears on the next page, in Czech with English underneath:</p>
+  <ul>
+    <li><span lang="cs">druh zprávy: poptávka, reklamace, dotaz nebo spam</span><span lang="en" class="en">the type of message: inquiry, complaint, question or spam</span></li>
+    <li><span lang="cs">prioritu: vysoká, střední nebo nízká</span><span lang="en" class="en">the priority: high, medium or low</span></li>
+    <li><span lang="cs">shrnutí zprávy na jeden řádek</span><span lang="en" class="en">a one-line summary of the message</span></li>
+    <li><span lang="cs">firmu podle ARES, pokud zadáte IČO: oficiální název a sídlo</span><span lang="en" class="en">the company from ARES, if you gave an IČO: its official name and registered address</span></li>
+    <li><span lang="cs">návrh odpovědi pro tým (spam žádný nedostane); ve skutečném provozu by ho před odesláním zákazníkovi zkontroloval člověk</span><span lang="en" class="en">a draft reply for the team (spam gets none); in real use a person would check it before anything went to the customer</span></li>
+    <li><span lang="cs">kdo zprávu roztřídil: AI (Claude Haiku), nebo pevná pravidla, když AI neodpoví nebo je vyčerpaný její denní limit</span><span lang="en" class="en">who sorted it: the AI (Claude Haiku), or fixed rules when the AI does not answer or its daily limit is used up</span></li>
+    <li><span lang="cs">číslo účtenky, kterou si můžete ověřit na stránce <a href="/overeni">ověření</a></span><span lang="en" class="en">a receipt number you can check on the <a href="/overeni">verification page</a></span></li>
+  </ul>
+
+  <h2><span lang="cs">Co se děje uvnitř</span><span lang="en" class="en">What happens inside</span></h2>
+  <p lang="cs">Všechno běží v n8n, nástroji pro automatizaci, na serveru v EU.</p>
+  <p lang="en" class="en">It all runs in n8n, an automation tool, on a server in the EU.</p>
+  <ol>
+    <li><span lang="cs">Kontrola: prázdnou zprávu nebo chybějící souhlas automatizace odmítne a další stránka napíše proč. Poslední číslice IČO je kontrolní, takže se pozná překlep; chybné IČO se jen označí a zpráva pokračuje.</span><span lang="en" class="en">Check: an empty message or a missing consent tick is turned away, and the next page says why. The last digit of an IČO is a check digit, so a typo is caught; a wrong IČO is only flagged and the message goes on.</span></li>
+    <li><span lang="cs">Registr: k platnému IČO vrátí ARES oficiální název firmy, sídlo a stav (třeba likvidaci). Když ARES neodpoví, zpráva pokračuje bez těchto údajů.</span><span lang="en" class="en">Register: for a valid IČO, ARES returns the company's official name, registered address and status (in liquidation, for example). If ARES does not answer, the message goes on without them.</span></li>
+    <li><span lang="cs">Třídění: AI (Claude Haiku od společnosti Anthropic) určí druh a prioritu a napíše shrnutí a návrh odpovědi. Když AI neodpoví, odpoví v nesprávném tvaru nebo je vyčerpaný denní limit 150 volání, zprávu roztřídí pevná pravidla.</span><span lang="en" class="en">Sorting: the AI (Claude Haiku from Anthropic) picks the type and priority and writes the summary and the draft reply. If the AI does not answer, answers in the wrong format or its daily limit of 150 calls is used up, fixed rules sort the message instead.</span></li>
+    <li><span lang="cs">Uložení: zpráva a výsledek se uloží do tabulky v n8n na 7 dní. Řádek bez textu zprávy se zapíše i do dvou souborů Google Sheets: do soukromého čas, údaje o firmě z ARES (IČO jen u firmy, kterou ARES našel), druh, priorita a způsob třídění, do veřejného přehledu jen hodina, druh, priorita, způsob třídění a číslo účtenky. Nic se neposílá e-mailem.</span><span lang="en" class="en">Storing: the message and its result are kept in a table in n8n for 7 days. A row without the message text also goes into two Google Sheets files: the private one gets the time, the company data from ARES (the IČO only for a company ARES found), the type, the priority and how it was sorted; the public overview gets only the hour, type, priority, how it was sorted and the receipt number. Nothing is sent by e-mail.</span></li>
+  </ol>
+  <p class="muted"><span lang="cs">Ke každé zprávě se zapíše i účtenka rozhodnutí: jak byla roztříděna, bez textu zprávy, IČO, názvu firmy a IP adresy. Ověřit ji může kdokoli: <a href="/overeni">ověření</a></span> <span lang="en" class="en">Each message also gets a decision receipt that records how it was sorted, without the message text, IČO, company name or IP address. Anyone can check it: <a href="/overeni">verification</a></span></p>
+
+  <h2><span lang="cs">Vzorové zprávy</span><span lang="en" class="en">Sample messages</span></h2>
+  <p class="muted" lang="cs">Zkopírujte některou do pole „Zpráva“, nebo napište vlastní.</p>
+  <p class="muted en" lang="en">Copy one into the "Zpráva" (message) field, or write your own.</p>
+  <div class="sample"><b><span lang="cs">Poptávka s IČO 27082440</span><span lang="en" class="en">Inquiry with IČO 27082440</span></b><q lang="cs" data-lang-keep>Dobrý den, poptáváme 200 sklenic s potiskem loga do konce měsíce. Jaká by byla cena a termín dodání?</q></div>
+  <div class="sample"><b><span lang="cs">Reklamace v angličtině</span><span lang="en" class="en">Complaint in English</span></b><q lang="en" data-lang-keep>Hello, 12 of the 50 glasses we received yesterday were broken. We need replacements before our event on Friday.</q></div>
+  <div class="sample"><b><span lang="cs">Dotaz</span><span lang="en" class="en">Question</span></b><q lang="cs" data-lang-keep>Dobrý den, posíláte zboží i na Slovensko a kolik stojí doprava?</q></div>
+  <div class="sample"><b>Spam</b><q lang="en" data-lang-keep>CHEAP SEO!!! 10000 backlinks today, visit www.seo-deal.example now, limited offer</q></div>
+
+  <h2><span lang="cs">Než začnete</span><span lang="en" class="en">Before you start</span></h2>
+  <ul>
+    <li><span lang="cs">Nepište jména, e-maily, telefony ani jiné osobní údaje. Formulář se na ně ani neptá.</span><span lang="en" class="en">Do not write names, e-mail addresses, phone numbers or any other personal data. The form does not even ask for them.</span></li>
+    <li><span lang="cs">Text zprávy se uloží na 7 dní, pak se automaticky smaže. Řádky v Google Sheets se mažou také po 7 dnech, v historii verzí souborů ale zůstávají. Podrobnosti a výjimky: <a href="/soukromi">jak se zpracovávají údaje</a>.</span><span lang="en" class="en">The message text is stored for 7 days and then deleted automatically. The rows in Google Sheets are also deleted after 7 days, but they stay in the files' version history. Details and exceptions: <a href="/soukromi">how the data is processed</a>.</span></li>
+    <li><span lang="cs">Návrh odpovědi je jen pro tým. Zákazníkovi by ho po kontrole poslal člověk.</span><span lang="en" class="en">The draft reply is only for the team. A person would send it to the customer after checking it.</span></li>
+  </ul>
+
+  <footer>
+    <p lang="cs">Koncept, návrh, kritéria testů a kontrola: Aspandiyar Kurman. Kód psali a testy spouštěli AI agenti (Claude Code).</p>
+    <p lang="en" class="en">Concept, design, test criteria and review: Aspandiyar Kurman. AI agents (Claude Code) wrote the code and ran the tests.</p>
+    <p><a href="https://aspandos.com/work/lead-intake/"><span lang="cs">Jak je ukázka postavená (portfolio)</span><span lang="en" class="en">How the demo is built (portfolio)</span></a> · <a href="/soukromi"><span lang="cs">Ochrana údajů</span><span lang="en" class="en">Data protection</span></a></p>
+  </footer>
+</main>
+</body>
+</html>

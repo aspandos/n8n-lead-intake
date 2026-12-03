@@ -1,0 +1,196 @@
+/* The public demo's result page (Form node "Výsledek pro návštěvníka", option customCss; scripts/build.js reads this
+   file). n8n's completion template is a 448 px card of 12-14 px grey, centred text; this makes it a readable page on
+   phones and desktops. n8n strips classes from the message, so the rules select by element inside .header (the
+   HTML comes from src/logic/visitor.js). Black like the landing page and the form (src/nodes/form.css), with lime
+   links and a violet edge on the reply draft. */
+:root {
+  color-scheme: dark;
+  --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-size-body: 16px;
+  --font-size-header: 24px;
+  --color-background: #000;
+  --color-card-bg: #000;
+  --color-card-border: #262626;
+  --color-card-shadow: transparent;
+  --color-link: #a0a0a0;
+  --color-header: #f2f2f2;
+  --color-header-subtext: #b4b4b4;
+  --container-width: 680px;
+  --card-padding: 28px;
+  --card-border-radius: 12px;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 32px 16px;
+  text-align: left;
+}
+
+.header {
+  color: var(--color-header-subtext);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.header h1 {
+  font-weight: 650;
+  line-height: 1.25;
+  padding-bottom: 0;
+  text-wrap: balance;
+}
+
+/* The paragraphs are the lead line, the notes and the link back: smaller than the results. */
+.header p {
+  margin-top: 12px;
+  color: var(--color-header-subtext);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* A link alone in its paragraph ("send another message") is a full-height tap target on phones. */
+.header p > a:only-child {
+  display: inline-block;
+  padding: 12px 0;
+  font-size: 15px;
+}
+
+/* n8n wraps the message in a paragraph that the message's own first paragraph closes, leaving an empty one behind. */
+.header p:empty {
+  display: none;
+}
+
+.header p i,
+.header li i {
+  font-style: normal;
+  color: #8c8c8c;
+}
+
+.header li i {
+  font-size: 14px;
+}
+
+.header table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.header th,
+.header td {
+  padding: 12px 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid #262626;
+}
+
+.header th {
+  width: 34%;
+  padding-right: 20px;
+  font-weight: 600;
+  color: var(--color-header);
+}
+
+.header td {
+  color: var(--color-header);
+  overflow-wrap: anywhere;
+}
+
+.header th span,
+.header h2 span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8c8c8c;
+}
+
+.header h2 {
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-header);
+}
+
+.header pre {
+  margin-top: 12px;
+  padding: 16px 18px;
+  font: inherit;
+  color: var(--color-header);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #0d0d0d;
+  border-left: 4px solid #a98bff;
+  border-radius: 8px;
+}
+
+.header ul {
+  margin: 16px 0 0 20px;
+  color: var(--color-header);
+}
+
+.header li + li {
+  margin-top: 6px;
+}
+
+.header a {
+  color: #c6ff3d;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* The English gloss inside a link stays the link's colour, only lighter. */
+.header a i {
+  color: inherit;
+  font-weight: 400;
+}
+
+.header a:focus-visible {
+  outline: 2px solid #c6ff3d;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Phones: each label above its value. */
+@media (max-width: 520px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .header th,
+  .header td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .header th {
+    padding-top: 14px;
+    margin-top: 2px;
+    border-top: 1px solid #262626;
+  }
+
+  /* The English gloss beside the label, not under it, so each result takes two lines. */
+  .header th span {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .header td {
+    padding: 4px 0 2px;
+  }
+}

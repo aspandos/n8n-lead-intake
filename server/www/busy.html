@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs" data-title-cs="Zkuste to za minutu" data-title-en="Try again in a minute">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zkuste to za minutu</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; background: #000; color: #f2f2f2; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 72px 16px; }
+  h1 { font-size: 28px; margin: 0 0 12px; }
+  p { margin: 8px 0; }
+  a { color: #c6ff3d; }
+  /* Two-language view (no script, or this page put into the n8n form by its script): English in violet. */
+  html:not([data-lang]) .en { color: #a98bff; }
+  html:not([data-lang]) h1 .en { display: block; font-size: 16px; font-weight: 400; }
+  html:not([data-lang]) a > .en { color: inherit; }
+  html:not([data-lang]) a > .en::before { content: " / "; }
+  /* Language switch (lang.js): one language at a time. Without the script there is no data-lang: both show. */
+  html[data-lang="cs"] body [lang="en"]:not(.lang-switch *):not([data-lang-keep]),
+  html[data-lang="en"] body [lang="cs"]:not(.lang-switch *):not([data-lang-keep]) { display: none !important; }
+  html:not([data-lang]) .lang-switch { display: none; }
+  .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 20px; }
+  .lang-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #262626; border-radius: 999px; color: #a0a0a0; font-size: 14px; text-decoration: none; }
+  .lang-switch a[aria-current="true"] { background: #c6ff3d; border-color: #c6ff3d; color: #000; font-weight: 600; }
+</style>
+<script src="/lang.js"></script>
+</head>
+<body>
+<main>
+  <nav class="lang-switch" aria-label="Jazyk / Language"><a href="?lang=cs" hreflang="cs" lang="cs">Česky</a><a href="?lang=en" hreflang="en" lang="en">English</a></nav>
+  <h1><span lang="cs">Zkuste to prosím za minutu</span><span lang="en" class="en">Please try again in a minute</span></h1>
+  <p lang="cs">Ukázka teď dostává hodně zpráv najednou. Z jedné adresy lze odeslat několik zpráv hned a pak jednu za minutu.</p>
+  <p lang="en" class="en">The demo is getting a lot of messages at once right now. From one address, a few messages can be sent straight away and then one a minute.</p>
+  <p><a href="/form/poptavka"><span lang="cs">Zpět na formulář</span><span lang="en" class="en">Back to the form</span></a></p>
+</main>
+</body>
+</html>

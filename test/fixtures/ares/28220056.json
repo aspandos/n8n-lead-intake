@@ -1,0 +1,17 @@
+{
+  "ico": "28220056",
+  "obchodniJmeno": "BXZ Czech, a.s. v likvidaci",
+  "sidlo": {
+    "textovaAdresa": "Staňkova 381/37, Ponava, 61200 Brno"
+  },
+  "pravniForma": "121",
+  "datumVzniku": "2007-12-31",
+  "financniUrad": "290",
+  "seznamRegistraci": {
+    "stavZdrojeVr": "ZANIKLY",
+    "stavZdrojeRes": "AKTIVNI",
+    "stavZdrojeRos": "ZANIKLY",
+    "stavZdrojeDph": "NEEXISTUJICI"
+  },
+  "primarniZdroj": "res"
+}

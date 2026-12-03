@@ -1,0 +1,123 @@
+/* The public demo's form (Form Trigger "Formulář", option customCss; scripts/build.js reads this file). It matches the
+   black landing page (server/www/index.html): true black, light grey text, acid lime for the button, links and focus,
+   violet for the English line. n8n's template takes most colours from these variables; the rules below cover the
+   rest (the description's link and italic line, the textarea's font, the checkmark). Inputs are 16 px so phones do
+   not zoom in on focus. */
+:root {
+  color-scheme: dark;
+  --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-size-body: 16px;
+  --font-size-label: 15px;
+  --font-size-input: 16px;
+  --font-size-header: 26px;
+  --font-size-paragraph: 15px;
+  --font-size-link: 14px;
+  --font-size-error: 14px;
+  --color-background: #000;
+  --color-card-bg: #000;
+  --color-card-border: #262626;
+  --color-card-shadow: transparent;
+  --color-link: #a0a0a0;
+  --color-header: #f2f2f2;
+  --color-label: #f2f2f2;
+  --color-input-border: #3a3a3a;
+  --color-input-text: #f2f2f2;
+  --color-input-bg: #0d0d0d;
+  --color-focus-border: #c6ff3d;
+  --color-submit-btn-bg: #c6ff3d;
+  --color-submit-btn-text: #000;
+  --color-error: #ff8a80;
+  --color-required: #c6ff3d;
+  --color-html-text: #f2f2f2;
+  --color-html-link: #c6ff3d;
+  --border-radius-card: 16px;
+  --border-radius-input: 12px;
+  --container-width: 560px;
+  --checkbox-size: 22px;
+  --opacity-placeholder: 0.6;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+}
+
+.form-header {
+  text-align: left;
+}
+
+.form-header h1 {
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.form-header p {
+  line-height: 1.6;
+}
+
+.form-header a {
+  color: #c6ff3d;
+  text-underline-offset: 3px;
+}
+
+.form-header i {
+  color: #a98bff;
+}
+
+/* The data notice (the description's <strong>): a card with a lime edge, so it is read before the fields. */
+.form-header strong {
+  display: block;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: #f2f2f2;
+  font-weight: 400;
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  border-left: 4px solid #c6ff3d;
+  border-radius: 12px;
+}
+
+.form-header strong a {
+  font-weight: 600;
+}
+
+.form-input::placeholder {
+  color: #8c8c8c;
+  opacity: 1;
+}
+
+form textarea.form-input {
+  min-height: 140px;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+input[type='checkbox'] {
+  background: var(--color-input-bg);
+}
+
+.multiselect-option label {
+  color: var(--color-header);
+  line-height: 1.5;
+}
+
+.multiselect-checkbox:checked::after {
+  color: #000;
+}
+
+#submit-btn {
+  border-radius: 999px;
+}
+
+#submit-btn:hover {
+  opacity: 1;
+  background-color: #d8ff7a;
+}
+
+#submit-btn:focus-visible,
+.form-header a:focus-visible {
+  outline: 2px solid #c6ff3d;
+  outline-offset: 3px;
+}

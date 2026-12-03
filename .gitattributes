@@ -1,0 +1,7 @@
+# LF everywhere: the server kit (shell scripts, nginx templates, n8n.env) runs on Linux, and Windows checkouts would
+# otherwise turn it into CRLF (core.autocrlf is on for this PC).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary

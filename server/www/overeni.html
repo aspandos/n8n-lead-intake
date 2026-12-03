@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="cs" data-title-cs="Ověření rozhodnutí (ukázka)" data-title-en="Decision verification (demo)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ověření rozhodnutí (ukázka)</title>
+<meta name="description" content="Účtenky rozhodnutí ukázky automatizace: kontrolní kódy přepočítané přímo ve vašem prohlížeči a denní zápis do Bitcoinu. / Decision receipts of the automation demo: check codes recomputed right in your browser and a daily record in Bitcoin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #000; --ink: #f2f2f2; --muted: #a0a0a0; --line: #262626; --panel: #0b0b0b; --lime: #c6ff3d; --violet: #a98bff; --bad: #ff7a7a; --warn: #ffd166; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 16px 64px; }
+  .prose { max-width: 680px; }
+  a { color: var(--lime); overflow-wrap: anywhere; }
+  .tag { color: var(--lime); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 24px 0 12px; }
+  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 44px 0 12px; }
+  /* English as secondary text (violet, a subtitle under a heading, a smaller line in a cell) only in the two-language
+     view, which shows when lang.js did not run (no data-lang). With one language an English element looks exactly like
+     its Czech twin. ".alt" marks an English twin the two-language view never showed (the Czech stood alone there, as a
+     link label or the "č." of a number): it shows only in the English view. ".sign" is a ✓ or ✗ the English twin
+     repeats for the English view; the two-language view shows it once, on the Czech. */
+  html:not([data-lang]) h1 .en { display: block; font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: normal; margin-top: 10px; }
+  html:not([data-lang]) h2 .en, html:not([data-lang]) h3 .en { display: block; font-size: 14px; font-weight: 500; margin-top: 2px; }
+  h3 { font-size: 16px; margin: 0; }
+  p { margin: 10px 0; }
+  html:not([data-lang]) .en { color: var(--violet); }
+  html:not([data-lang]) .alt, html:not([data-lang]) .en .sign { display: none !important; }
+  /* Today's "(change and recompute)" on the buttons: the brackets only next to the Czech label. */
+  html:not([data-lang]) button [lang="en"]::before { content: "("; }
+  html:not([data-lang]) button [lang="en"]::after { content: ")"; }
+  .muted { color: var(--muted); }
+  .hex, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+  .hex { overflow-wrap: anywhere; }
+  .ok { color: var(--lime); }
+  .bad { color: var(--bad); }
+  .warn { color: var(--warn); }
+  .na { color: var(--muted); }
+  .banner { border: 1px solid var(--warn); color: var(--warn); border-radius: 12px; padding: 10px 14px; margin: 16px 0; font-weight: 600; }
+  .banner > .banner-text { display: block; font-weight: 400; }
+  html:not([data-lang]) .banner-head > [lang="en"]::before { content: " / "; }
+  .notice { border: 1px solid var(--line); border-left: 3px solid var(--violet); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+  .alert { border-left-color: var(--warn); }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); margin: 16px 0; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+  .summary div b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  html:not([data-lang]) .summary div b .en { color: var(--violet); }
+  .verdict { font-size: 18px; font-weight: 600; margin: 14px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  thead th { color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
+  html:not([data-lang]) thead th .en { display: block; color: var(--violet); font-size: 12px; }
+  html:not([data-lang]) td .en { display: block; font-size: 13px; }
+  /* The three agreed states: lime Ověřeno (in Bitcoin), violet Čeká (waiting for Bitcoin), red Nesedí. Solid red where
+     a chain breaks, a red outline ("Nelze potvrdit") on the intact receipts around it. Each pill has a sign and a word too.
+     The English pill is a twin of the Czech one; in the two-language view it is drawn as today's violet word after it. */
+  .pill { display: inline-block; font-weight: 600; font-size: 13px; line-height: 1.5; border-radius: 999px; padding: 0 9px; border: 1px solid; white-space: nowrap; color: #000; }
+  .pill-ok { background: var(--lime); border-color: var(--lime); }
+  .pill-wait { background: var(--violet); border-color: var(--violet); }
+  .pill-bad { background: var(--bad); border-color: var(--bad); }
+  .pill-after { background: transparent; color: var(--bad); border-color: var(--bad); }
+  html:not([data-lang]) .pill.en { background: none; border-color: transparent; padding: 0; font-weight: 400; color: var(--violet); }
+  html:not([data-lang]) .status > .en, html:not([data-lang]) td .status > .en { display: inline; margin-left: 4px; }
+  .status .why { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+  html:not([data-lang]) .status .why .en { display: inline; }
+  .changed { color: var(--bad); font-weight: 600; }
+  html:not([data-lang]) .changed .en { display: inline; }
+  tr.st-ok { --stripe: var(--lime); }
+  tr.st-wait { --stripe: var(--violet); }
+  tr.st-bad { --stripe: var(--bad); }
+  tr.st-ok td { background: rgb(198 255 61 / .06); }
+  tr.st-wait td { background: rgb(169 139 255 / .07); }
+  tr.st-bad td { background: rgb(255 122 122 / .2); border-bottom-color: var(--bad); }
+  tr[class] td:first-child { box-shadow: inset 3px 0 0 var(--stripe, transparent); }
+  tr.st-after td { border-top: 1px solid var(--bad); border-bottom: 1px solid var(--bad); }
+  tr.st-after td:first-child { border-left: 1px solid var(--bad); }
+  tr.st-after td:last-child { border-right: 1px solid var(--bad); }
+  /* The receipt the result page links to: a white frame, so it keeps its own state colour (no extra tint). */
+  tr.hit td { box-shadow: inset 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink); }
+  tr.hit td:first-child { box-shadow: inset 3px 0 0 var(--stripe, var(--ink)), inset 2px 0 0 var(--ink), inset 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink); }
+  tr.hit td:last-child { box-shadow: inset -2px 0 0 var(--ink), inset 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink); }
+  /* Each cell carries its own label for the phone cards; on wider screens the header row says it. */
+  td > .lbl { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Its language twins stay inside its 1 px box too (an inline span would reach past the screen edge, unseen). */
+  .sr-only > * { display: block; width: 1px; overflow: hidden; }
+  .verdict.wait { color: var(--violet); }
+  .legend { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; font-size: 14px; }
+  html:not([data-lang]) .legend .en { display: inline; }
+  .files > * { margin-right: 10px; white-space: nowrap; }
+  details { border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; background: var(--panel); }
+  details > summary { cursor: pointer; padding: 12px 16px; list-style-position: inside; }
+  html:not([data-lang]) details > summary .en { margin-left: 6px; }
+  details > div { padding: 0 8px 12px; overflow-x: auto; }
+  .note { font-size: 14px; color: var(--muted); margin: 8px 8px 12px; }
+  .note.bad { color: var(--bad); }
+  td .count-note { display: block; }
+  /* Tamper test: three numbered steps, a verdict card, a chain of chips, the numbers folded away. */
+  .steps { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+  .steps > li { display: flex; gap: 12px; align-items: flex-start; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 14px; }
+  #t-receipt { width: 100%; }
+  .steps > li > div { flex: 1; min-width: 0; }
+  .step-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #000; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  .step-t { margin: 2px 0 8px; font-weight: 600; }
+  html:not([data-lang]) .step-t .en { display: block; font-weight: 400; font-size: 13px; }
+  .step-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .steps label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; min-width: 0; max-width: 100%; }
+  .steps li > div > label { font-size: 15px; font-weight: 600; color: var(--ink); gap: 8px; }
+  html:not([data-lang]) .steps label > span .en { color: var(--violet); }
+  html:not([data-lang]) .steps li > div > label > span .en { display: block; font-weight: 400; font-size: 13px; }
+  .steps select { max-width: 100%; }
+  .t-verdict { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 14px 0 10px; background: var(--panel); }
+  .t-verdict.t-bad { border-color: var(--bad); background: rgb(255 122 122 / .08); }
+  .t-verdict.t-ok { border-color: rgb(198 255 61 / .5); }
+  .t-verdict.t-wait { border-color: rgb(169 139 255 / .5); }
+  .t-head { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+  .t-bad .t-head { color: var(--bad); }
+  .t-ok .t-head { color: var(--lime); }
+  .t-wait .t-head { color: var(--violet); }
+  html:not([data-lang]) .t-head .en { font-size: 14px; font-weight: 500; margin-left: 6px; }
+  .t-change { font-weight: 600; margin: 0 0 8px; }
+  html:not([data-lang]) .t-change .en { display: block; font-weight: 400; font-size: 14px; }
+  .t-why { margin: 8px 0; padding-left: 20px; }
+  .t-why li { margin: 6px 0; }
+  html:not([data-lang]) .t-why .en { display: block; font-size: 14px; }
+  .t-forger { border-top: 1px solid var(--line); padding-top: 10px; margin: 10px 0 0; }
+  html:not([data-lang]) .t-forger .en { display: block; font-size: 14px; }
+  .t-forger.warn { color: var(--warn); }
+  .chain { list-style: none; margin: 10px 0 4px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+  .chain > .arrow { color: var(--muted); }
+  .chain > .arrow.neq { color: var(--bad); font-weight: 700; font-size: 18px; }
+  .chip { display: flex; flex-direction: column; gap: 1px; border: 1px solid; border-radius: 10px; padding: 6px 10px; font-size: 14px; line-height: 1.35; white-space: nowrap; }
+  .chip .chip-n { font-weight: 700; }
+  .chip .chip-n small { font-weight: 400; font-size: 12px; }
+  .chip .chip-v { color: var(--ink); }
+  .chip-bad .chip-v, .chip-bad .chip-h { color: #000; }
+  /* The English line of a chip (the day's code, Bitcoin, the receipt's values): today's small violet line. */
+  html:not([data-lang]) .chip > .chip-n.en, html:not([data-lang]) .chip > .chip-v.en { font-weight: 400; font-size: 12px; color: var(--violet); }
+  html:not([data-lang]) .chip > .chip-v.en b { font-weight: 400; }
+  html:not([data-lang]) .chip-bad > .en, .chip-bad .chip-n small span { color: #000; opacity: .8; }
+  .chip .chip-h { font-size: 12px; color: var(--muted); }
+  .chip .chip-h .hex { font-size: 12px; }
+  .chip.chip-bad .chip-h { color: #000; }
+  .chip-ok { border-color: var(--lime); color: var(--lime); }
+  .chip-wait { border-color: var(--violet); color: var(--violet); }
+  .chip-bad { border-color: var(--bad); background: var(--bad); color: #000; }
+  .chip-after { border-color: var(--bad); color: var(--bad); }
+  .chip-more { font-weight: 400; }
+  .chip-btc { border-style: solid; color: var(--ink); border-color: #3a3a3a; }
+  .chip-btc-ok { border-color: var(--lime); }
+  .chip-btc-wait, .chip-btc-sample { border-style: dashed; }
+  .t-strip { margin: 0 0 10px; }
+  .t-details { margin-top: 10px; }
+  #witness { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--panel); margin: 16px 0; }
+  html:not([data-lang]) #witness h3 .en { display: block; }
+  #witness button { margin-top: 4px; }
+  caption { caption-side: top; text-align: left; font-size: 13px; padding: 0 0 8px; }
+  select, button { font: inherit; font-size: 15px; color: var(--ink); background: #111; border: 1px solid #3a3a3a; border-radius: 10px; padding: 8px 12px; min-height: 42px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--lime); color: #000; border-color: var(--lime); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .lines p { margin: 6px 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 6px 0; }
+  /* Language switch (lang.js): one language at a time. Without the script there is no data-lang: both show. */
+  html[data-lang="cs"] body [lang="en"]:not(.lang-switch *):not([data-lang-keep]),
+  html[data-lang="en"] body [lang="cs"]:not(.lang-switch *):not([data-lang-keep]) { display: none !important; }
+  html:not([data-lang]) .lang-switch { display: none; }
+  /* Two-language view: the back link and the data line read "Czech / English", as on the other pages. */
+  html:not([data-lang]) a > .en:not(.alt)::before, html:not([data-lang]) .all-data > .en::before { content: "/ "; }
+  .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 20px; }
+  .lang-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; }
+  .lang-switch a[aria-current="true"] { background: var(--lime); border-color: var(--lime); color: #000; font-weight: 600; }
+  @media (max-width: 760px) {
+    main { padding-top: 24px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards thead { display: none; }
+    table.cards caption { display: block; }
+    table.cards tr { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; padding: 6px 0; }
+    table.cards td, table.cards tr[class] td, table.cards tr[class] td:first-child, table.cards tr.hit td, table.cards tr.hit td:first-child, table.cards tr.hit td:last-child { border: 0; padding: 4px 12px; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 8px; background: transparent; box-shadow: none; }
+    table.cards td > .lbl { display: block; color: var(--muted); font-size: 13px; }
+    html:not([data-lang]) table.cards td > .lbl .en { display: block; font-size: 12px; }
+    table.cards td > div { min-width: 0; }
+    table.cards tr.st-ok { background: rgb(198 255 61 / .06); border-color: rgb(198 255 61 / .5); border-left: 3px solid var(--lime); }
+    table.cards tr.st-wait { background: rgb(169 139 255 / .07); border-color: rgb(169 139 255 / .5); border-left: 3px solid var(--violet); }
+    table.cards tr.st-bad { background: rgb(255 122 122 / .2); border-color: var(--bad); border-left: 3px solid var(--bad); }
+    table.cards tr.st-after { background: transparent; border-color: var(--bad); }
+    table.cards tr.hit { outline: 2px solid var(--ink); outline-offset: 2px; }
+    details > div { padding: 0 8px 8px; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .t-verdict { padding: 12px; }
+    /* On a phone the chain runs down the screen: one row per link, the arrows turned to point down. */
+    .chain { flex-direction: column; align-items: stretch; gap: 2px; }
+    .chain > .arrow { align-self: flex-start; margin-left: 22px; line-height: 1.2; }
+    .chain > .arrow:not(.neq) { transform: rotate(90deg); }
+    .chip { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); column-gap: 10px; white-space: normal; }
+    .chip > * { grid-column: 2; }
+    .chip > .chip-n { grid-column: 1; grid-row: 1 / span 3; }
+    /* Two languages: the English name line sits right of the number, as today's small line did. */
+    html:not([data-lang]) .chip > .chip-n.en { grid-column: 2; grid-row: auto; }
+  }
+  /* Plain-words pass (4 Nov 2026): the longer check sentences must not squeeze the other columns on wide screens. */
+  @media (min-width: 761px) {
+    #days td:first-child b, #receipts td:first-child b, #journal td:nth-child(-n+2) > div { white-space: nowrap; }
+    #days .status .why { max-width: 26em; }
+    #receipts td:nth-child(3) { min-width: 9.5em; }
+    /* The longer ARES and backup-model headers wrap, so they do not squeeze the check column (9th). */
+    #receipts thead th:nth-child(7), #receipts thead th:nth-child(8) { white-space: normal; }
+    #receipts td:nth-child(9) { min-width: 14em; }
+    #receipts td:last-child { min-width: 10.5em; }
+    #receipts td:last-child { font-size: 13px; }
+  }
+</style>
+<script src="/lang.js"></script>
+</head>
+<body>
+<main>
+  <nav class="lang-switch" aria-label="Jazyk / Language"><a href="?lang=cs" hreflang="cs" lang="cs">Česky</a><a href="?lang=en" hreflang="en" lang="en">English</a></nav>
+  <p><a href="/">← <span lang="cs">Zpět na ukázku</span> <span class="en" lang="en">Back to the demo</span></a></p>
+  <p class="tag"><span lang="cs">Ověření</span><span class="en alt" lang="en">Verification</span> · Bitcoin</p>
+  <h1><span lang="cs">Účtenky rozhodnutí</span><span class="en" lang="en">Decision receipts</span></h1>
+
+  <!-- Plain words (the owner's ask, 4 Nov 2026): a customer or shop staff with no IT background must follow every line.
+       "Kontrolní kód" is a hash, "kód dne" a day's root; the technical version sits in the box below. -->
+  <div class="prose">
+    <p lang="cs">Ke každé zprávě, kterou ukázka uloží, se zapíše účtenka. Účtenka zachycuje, jak byla zpráva roztříděna: jaký dostala druh (třeba poptávka nebo reklamace) a prioritu, čím byla roztříděna (AI, nebo pevnými pravidly, a u pravidel i proč), kdy, jakým modelem AI a s jakou verzí pokynů pro AI (promptu) a automatizace (workflow). Účtenka neobsahuje text zprávy, IČO, název firmy ani IP adresu.</p>
+    <p class="en" lang="en">Every message the demo stores gets a receipt. The receipt shows how the message was sorted: what category it got (an inquiry or a complaint, say) and what priority, what sorted it (the AI, or the fixed rules, and for the rules also why), when, with which AI model and with which version of the AI instructions (prompt) and of the automation (workflow). A receipt holds no message text, IČO (Czech company ID number), company name or IP address.</p>
+    <p lang="cs">Každou noc po půlnoci UTC (v Česku je to 1:00, v letním čase 2:00) se účtenky celého dne uzavřou, neboli zapečetí. Dny i časy na této stránce jsou proto v UTC: den trvá od 1:00 do 1:00 českého času (v letním čase od 2:00 do 2:00) a k časům účtenek přičtěte hodinu, v letním čase dvě. Ke každé účtence se přitom spočítá kontrolní kód: krátká řada písmen a číslic vypočtená z jejího obsahu. Jakákoli změna účtenky dá úplně jiný kód. Kód každé účtenky počítá i s kódem té předchozí, takže změna jedné účtenky změní kódy všech dalších. Z účtenek vznikne i kód celého dne, který navazuje na kód předchozího dne.</p>
+    <p class="en" lang="en">Every night after midnight UTC (1:00 in Czechia, 2:00 in summer time) the receipts of the whole day are closed, or sealed. So the days and times on this page are in UTC: a day runs from 1:00 to 1:00 Czech time (from 2:00 to 2:00 in summer time); for Czech time, add an hour to the receipt times (two in summer time). At the same time each receipt gets a check code: a short string of letters and digits computed from its content. Any change to the receipt gives a completely different code. Each receipt's code also takes in the code of the one before, so changing one receipt changes the codes of all the later ones. The receipts also give a code for the whole day, which builds on the previous day's code.</p>
+    <p lang="cs">Kód dne se zveřejní v souboru dne a zapíše se do Bitcoinu, veřejné databáze, v níž zapsané údaje prakticky nelze zpětně změnit. Doklad o tomto zápisu je razítko (soubor .ots). Tato stránka všechny kódy přepočítá přímo ve vašem prohlížeči a porovná je se zveřejněnými. Zda je den už v Bitcoinu, hlásí server; nezávisle to lze ověřit níže.</p>
+    <p class="en" lang="en">The day code is published in the day file and recorded in Bitcoin, a public database whose records practically cannot be changed afterwards. The proof of that record is the stamp (the .ots file). This page recomputes every code right in your browser and compares them with the published ones. Whether a day is in Bitcoin yet is reported by the server; it can be checked independently below.</p>
+    <details>
+      <summary><span lang="cs">Technické podrobnosti</span> <span class="en" lang="en">Technical details</span></summary>
+      <div>
+        <p class="note" lang="cs">Kontrolní kód je otisk SHA-256, kód dne je kořen. Účtenky dne se seřadí a zřetězí otisky SHA-256: otisk každé účtenky závisí na té předchozí. Otisk celého dne (kořen) navazuje na kořen předchozího dne (prev_root); otisk poslední účtenky je konec řetězu (head). Denní soubor s kořenem se zveřejní a přes OpenTimestamps ukotví v blockchainu Bitcoinu; razítko .ots je doklad OpenTimestamps. Tato stránka v prohlížeči přepočítává účtenky a řetěz dní. Stav ukotvení hlásí server; nezávisle ho lze ověřit na opentimestamps.org.</p>
+        <p class="note en" lang="en">A check code is a SHA-256 hash, and the day code is the root. The day's receipts are put in order and chained with SHA-256 hashes: each receipt's hash depends on the one before. The hash of the whole day (its root) builds on the previous day's root (prev_root); the last receipt's hash is the end of the chain (head). The day file with the root is published and anchored in the Bitcoin blockchain through OpenTimestamps; the .ots stamp is the OpenTimestamps proof. This page recomputes the receipts and the chain of days in your browser. The anchor state is reported by the server; it can be checked independently on opentimestamps.org.</p>
+      </div>
+    </details>
+  </div>
+
+  <div id="banner"></div>
+  <div id="notices"></div>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary"><span lang="cs">Výsledek kontroly</span><span class="en" lang="en">Check result</span></h2>
+    <div id="summary" class="card" role="status" aria-live="polite">
+      <p><span lang="cs">Načítá se…</span> <span class="en" lang="en">Loading…</span></p>
+      <noscript><p><span lang="cs">Kontrola potřebuje zapnutý JavaScript. Data jsou i tak k dispozici: <a href="/overeni/data/index.json">index.json</a>.</span> <span class="en" lang="en">The check needs JavaScript switched on. The data is available all the same: <a href="/overeni/data/index.json">index.json</a>.</span></p></noscript>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-days">
+    <h2 id="h-days"><span lang="cs">Dny (UTC)</span><span class="en" lang="en">Days (UTC)</span></h2>
+    <div id="days"></div>
+  </section>
+
+  <section aria-labelledby="h-journal" id="journal-section" hidden>
+    <h2 id="h-journal"><span lang="cs">Deník serveru</span><span class="en" lang="en">Server journal</span></h2>
+    <div id="journal"></div>
+  </section>
+
+  <section aria-labelledby="h-receipts">
+    <h2 id="h-receipts"><span lang="cs">Účtenky posledních 7 dní</span><span class="en" lang="en">Receipts of the last 7 days</span></h2>
+    <div id="receipts"></div>
+  </section>
+
+  <section aria-labelledby="h-tamper">
+    <h2 id="h-tamper"><span lang="cs">Zkouška podvrhu</span><span class="en" lang="en">Forgery test</span></h2>
+    <div class="prose">
+      <p lang="cs">Vyzkoušejte, jak se podvrh prozradí. Představte si dodatečnou úpravu rozhodnutí, třeba tak, aby důležitá poptávka vypadala, jako by dostala nízkou prioritu. Ve třech krocích to lze vyzkoušet přímo tady. Změna proběhne jen ve vašem prohlížeči, na serveru se nic nezmění.</p>
+      <p class="en" lang="en">See how a forgery gives itself away. Imagine a decision changed afterwards, say to make an important inquiry look as if it got low priority. You can try it right here in three steps. The change happens only in your browser; nothing changes on the server.</p>
+    </div>
+    <div id="tamper"></div>
+  </section>
+
+  <section aria-labelledby="h-self" class="prose">
+    <h2 id="h-self"><span lang="cs">Nezávislé ověření</span><span class="en" lang="en">Independent check</span></h2>
+    <p lang="cs">Zápis do Bitcoinu lze ověřit i jinde než na této stránce: v tabulce Dny stáhněte soubor dne a jeho razítko (.ots) a nahrajte oba na <a href="https://opentimestamps.org/" rel="noreferrer">opentimestamps.org</a>. Porovnejte tam datum zápisu s datem dne. Zápis bývá z následujícího dne, pár hodin po půlnoci UTC. Výrazně pozdější datum může znamenat, že byl den zapečetěn znovu (důvod může uvést deník serveru).</p>
+    <p class="en" lang="en">The Bitcoin record can also be checked somewhere other than this page: in the Days table, download a day file and its stamp (.ots) and upload both to <a href="https://opentimestamps.org/" rel="noreferrer">opentimestamps.org</a>. Compare the date of the record there with the day's date. The record is usually from the following day, a few hours after midnight UTC. A much later date can mean that the day was sealed again (the server journal may give the reason).</p>
+    <details>
+      <summary><span lang="cs">Technické podrobnosti</span> <span class="en" lang="en">Technical details</span></summary>
+      <div>
+        <p class="note" lang="cs">S vlastním uzlem Bitcoinu: <code>ots verify day-RRRR-MM-DD.json.ots</code>.</p>
+        <p class="note en" lang="en">With your own Bitcoin node: <code>ots verify day-YYYY-MM-DD.json.ots</code>.</p>
+      </div>
+    </details>
+    <p class="muted all-data"><span lang="cs">Všechna data stránky:</span> <span class="en" lang="en">All the page's data:</span> <a href="/overeni/data/index.json">index.json</a></p>
+    <div id="witness"></div>
+  </section>
+
+  <section aria-labelledby="h-limits" class="prose">
+    <h2 id="h-limits"><span lang="cs">Co účtenky dokazují a co ne</span><span class="en" lang="en">What the receipts prove and what they do not</span></h2>
+    <p lang="cs">Zápis v Bitcoinu dokazuje jen to, že soubor dne existoval nejpozději v čase zápisu. Nedokazuje, že účtenky nebyly upraveny nebo vynechány ještě předtím. „Ověřeno“ a „Čeká“ tedy znamenají „beze změny od zapečetění“, ne „pravdivé už v okamžiku zápisu účtenky“.</p>
+    <p class="en" lang="en">The Bitcoin record only proves that the day file existed no later than the time of the record. It does not prove that receipts were not changed or left out before that. So “Verified” and “Waiting” mean “unchanged since sealing”, not “true already at the moment the receipt was written”.</p>
+    <p lang="cs">Dokud den není v Bitcoinu (obvykle několik hodin po půlnoci UTC), lze ho na serveru zapečetit znovu a tato stránka to nepozná, ledaže si jeho kód zapamatoval tento prohlížeč. Dnešní den a den čekající na Bitcoin proto chráněné nejsou.</p>
+    <p class="en" lang="en">Until the day is in Bitcoin (usually a few hours after midnight UTC), it can be sealed again on the server and this page would not notice, unless this browser remembered its code. So today and a day still waiting for Bitcoin are not protected.</p>
+    <p lang="cs">Znovu zapečetit lze i den, který už v Bitcoinu je. Nové razítko by ale neslo pozdější datum (pozdější blok), proto porovnejte datum zápisu s datem dne (na opentimestamps.org).</p>
+    <p class="en" lang="en">A day already in Bitcoin can be sealed again too. But the new stamp would carry a later date (a later block), so compare the date of the record with the day's date (on opentimestamps.org).</p>
+    <p lang="cs">Zda jsou účtenky úplné a kolik jich bylo, nelze nezávisle ověřit. Nejde o úředně uznané (kvalifikované) časové razítko podle evropského nařízení eIDAS; ve skutečném provozu by se použilo razítko kvalifikovaného poskytovatele, například PostSignum nebo I.CA.</p>
+    <p class="en" lang="en">Whether the receipts are complete, and how many there were, cannot be checked independently. This is not an officially recognised (qualified) time stamp under the EU's eIDAS regulation; in real use, a stamp from a qualified provider, such as PostSignum or I.CA, would be used.</p>
+    <p class="muted"><span lang="cs">Účtenky se po 7 dnech mažou; soubory dnů a jejich razítka (.ots) zůstávají natrvalo. <a href="/soukromi">Jak se zpracovávají údaje</a></span> <span class="en" lang="en">Receipts are deleted after 7 days; the day files and their stamps (.ots) stay for good. <a href="/soukromi">How the data is processed</a></span></p>
+  </section>
+
+  <footer>
+    <p lang="cs">Koncept, návrh, kritéria testů a kontrola: Aspandiyar Kurman. Kód psali a testy spouštěli AI agenti (Claude Code).</p>
+    <p class="en" lang="en">Concept, design, test criteria and review: Aspandiyar Kurman. AI agents (Claude Code) wrote the code and ran the tests.</p>
+    <p><a href="/"><span lang="cs">Ukázka</span><span class="en alt" lang="en">Demo</span></a> · <a href="https://aspandos.github.io/">Portfolio</a> · <a href="/soukromi"><span lang="cs">Ochrana údajů</span><span class="en alt" lang="en">Data protection</span></a></p>
+  </footer>
+</main>
+<script type="module" src="/overeni.js"></script>
+</body>
+</html>

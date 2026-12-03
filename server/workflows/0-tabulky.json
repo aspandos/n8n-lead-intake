@@ -1,0 +1,473 @@
+{
+  "id": "LeadTables000001",
+  "name": "Poptávky 0: tabulky (příprava a kontrola)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Tabulky pro lokální režim\n\n`POST /webhook/setup-tables` založí tabulky `poptavky`, `odchozi_posta`, `ai_volani` (počítadlo pro denní limit AI) a `uctenky` (účtenky rozhodnutí), když ještě nejsou. `POST /webhook/tables-test` vrátí pro testy obsah tabulek poptávek, odchozí pošty a účtenek; zapíná ho jen `npm run load:test`.",
+        "height": 180,
+        "width": 460,
+        "color": 5
+      },
+      "id": "73e6f05d-5435-467c-8c85-9f85f709d4f2",
+      "name": "Popis",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "setup-tables",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e9b00dce-31a1-46db-8eb4-4c57e580f22f",
+      "name": "Založ tabulky",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d00516ce-315b-4fe1-812c-2ac7f7ac51e8"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "poptavky",
+        "columns": {
+          "column": [
+            {
+              "name": "prijato",
+              "type": "string"
+            },
+            {
+              "name": "jmeno",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "ico",
+              "type": "string"
+            },
+            {
+              "name": "firma",
+              "type": "string"
+            },
+            {
+              "name": "sidlo",
+              "type": "string"
+            },
+            {
+              "name": "ares",
+              "type": "string"
+            },
+            {
+              "name": "kategorie",
+              "type": "string"
+            },
+            {
+              "name": "priorita",
+              "type": "string"
+            },
+            {
+              "name": "shrnuti",
+              "type": "string"
+            },
+            {
+              "name": "trideni",
+              "type": "string"
+            },
+            {
+              "name": "stav",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "dd20d17d-6d0b-4b3f-8801-1026162957ba",
+      "name": "Tabulka poptávek",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "odchozi_posta",
+        "columns": {
+          "column": [
+            {
+              "name": "prijato",
+              "type": "string"
+            },
+            {
+              "name": "druh",
+              "type": "string"
+            },
+            {
+              "name": "komu",
+              "type": "string"
+            },
+            {
+              "name": "predmet",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "5afac97c-8b1a-4a26-8643-0579929ad631",
+      "name": "Tabulka odchozí pošty",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "ai_volani",
+        "columns": {
+          "column": [
+            {
+              "name": "den",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "e804c2cc-b64c-4d83-87be-f1a7dc55e060",
+      "name": "Tabulka volání AI",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "uctenky",
+        "columns": {
+          "column": [
+            {
+              "name": "v",
+              "type": "number"
+            },
+            {
+              "name": "path",
+              "type": "string"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "fallback",
+              "type": "boolean"
+            },
+            {
+              "name": "category",
+              "type": "string"
+            },
+            {
+              "name": "priority",
+              "type": "string"
+            },
+            {
+              "name": "checks",
+              "type": "string"
+            },
+            {
+              "name": "ares_found",
+              "type": "boolean"
+            },
+            {
+              "name": "prompt",
+              "type": "string"
+            },
+            {
+              "name": "workflow",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "52f2ba34-1412-413b-8068-019205a24437",
+      "name": "Tabulka účtenek",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"tables\": [\"poptavky\",\"odchozi_posta\",\"ai_volani\",\"uctenky\"] } }}",
+        "options": {}
+      },
+      "id": "69464583-d58c-4c07-8abf-d0b84ef02e67",
+      "name": "Hotovo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tables-test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d2299a51-e229-42cf-882d-dca4fb4520f0",
+      "name": "Obsah tabulek",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        220
+      ],
+      "webhookId": "17ec2c3d-2882-46d2-82fa-2d61441aa920",
+      "disabled": true,
+      "notes": "Jen pro testy: zapíná ho npm run load:test."
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "poptavky"
+        },
+        "returnAll": true
+      },
+      "id": "8e2eda96-ad74-4a52-8030-563a17ef7b97",
+      "name": "Poptávky",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        220
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "odchozi_posta"
+        },
+        "returnAll": true
+      },
+      "id": "16235c0f-78de-48a6-85ce-d002250b0504",
+      "name": "Odchozí pošta",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        220
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "uctenky"
+        },
+        "returnAll": true
+      },
+      "id": "22854988-adbf-4dc1-89e5-1ad43ca4013e",
+      "name": "Účtenky",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        220
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { leads: $('Poptávky').all().map(i => i.json).filter(r => r.prijato), outbox: $('Odchozí pošta').all().map(i => i.json).filter(r => r.prijato), receipts: $('Účtenky').all().map(i => i.json).filter(r => r.createdAt) } }}",
+        "options": {}
+      },
+      "id": "4c46ffca-af0d-4d4d-80ad-e7cf24a461dd",
+      "name": "Vrať obsah",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        960,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Založ tabulky": {
+      "main": [
+        [
+          {
+            "node": "Tabulka poptávek",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabulka poptávek": {
+      "main": [
+        [
+          {
+            "node": "Tabulka odchozí pošty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabulka odchozí pošty": {
+      "main": [
+        [
+          {
+            "node": "Tabulka volání AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabulka volání AI": {
+      "main": [
+        [
+          {
+            "node": "Tabulka účtenek",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabulka účtenek": {
+      "main": [
+        [
+          {
+            "node": "Hotovo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obsah tabulek": {
+      "main": [
+        [
+          {
+            "node": "Poptávky",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poptávky": {
+      "main": [
+        [
+          {
+            "node": "Odchozí pošta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odchozí pošta": {
+      "main": [
+        [
+          {
+            "node": "Účtenky",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Účtenky": {
+      "main": [
+        [
+          {
+            "node": "Vrať obsah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Prague",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "tags": []
+}

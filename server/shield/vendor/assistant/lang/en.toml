@@ -1,0 +1,351 @@
+# Everything the engine needs to read and write English. Patterns run on lowercase text.
+
+code = "en"
+name = "English"
+greeting = "Hello"
+greeting_join = ". "
+greeting_lower = false
+too_long_note = "[message over the limit, not recorded]"
+packet_label = "SIMULATED DATA"
+yes_word = "yes"
+no_word = "no"
+unset_word = "not given"
+date_format = "{day} {month_name} {year}"
+customer_role = "customer"
+assistant_role = "assistant"
+thousands_comma = true
+long_text = 60
+month_names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+[quick]
+yes = "yes"
+no = "no"
+today = "today"
+yesterday = "yesterday"
+unknown = "don't know"
+human = "human"
+cancel = "cancel"
+
+[patterns]
+# A word that also opens other sentences ("ok, nobody is hurt", "it is wrong") counts as yes only on
+# its own. Anything with "but" is not a plain yes or no, so it goes on to be read as a sentence.
+yes = '''^(?!.*\b(?:but|however|wrong|mistake)\b)\s*(?:(?:yes|yeah|yep|yup|exactly)\b|(?:ok|okay|sure|correct|right|it is|there is|there was|i do|we do|i have|we have|(?:it|that)(?:'?s| is) (?:all )?(?:correct|right|fine|ok|okay))(?:[\s.,!]+(?:thanks|thank you|please))*[\s.,!]*$)'''
+no = '''^(?!.*\b(?:but|however)\b)\s*(?:no(?! idea)|nope|nah|none|nobody|no one|never|incorrect|wrong|not really|not at all|there wasn'?t|there (?:is|was) (?:no|not|nobody)|(?:i|we) have (?:no(?! idea)|not)|(?:i|we) don'?t(?! know| remember| recall| understand)|(?:i|we) do not(?! know| remember| recall| understand)|i haven'?t(?! a clue| any idea)|(?:it|that)(?:'?s| is) (?:wrong|incorrect|not (?:right|correct)))\b'''
+no_reference = '^\s*no\b'
+no_limit = "\\b(doesn'?t matter|does not matter|any price|no limit|no budget|not sure|whatever)\\b"
+have_none = "\\b(no|none|i don'?t have|we don'?t have|not a company|private person)\\b"
+greeting = '^\s*(hello|hi|hey|good (morning|afternoon|evening))( there)?[\s.,!]*$'
+goodbye = "^\\s*((thanks|thank you|thanks a lot|thank you very much|that'?s all|that is all|bye|goodbye|see you|have a nice day)[\\s.,!]*)+$"
+# A bare noun counts only as the whole message or after a request word, so "your representative was
+# rude to me" stays a sentence.
+wants_human = '^\W*(?:(?:an?|the) )?(?:humans?|operators?|representatives?|advis[eo]rs?|consultants?)(?:\W+please)?\W*$|\b(?:want|need|prefer|get me|give me|with|to) (?:an? )?(?:humans?|operators?|representatives?|advis[eo]rs?|consultants?)\b|\b(?:real|live|actual) (?:person|agent|operator|human)\b|\b(?:talk|speak) (?:to|with) (?:a|an|some|your)\b|\b(?:connect|transfer) me\b|\bhand me over\b'
+# Cancel, stop and quit open other sentences too ("Cancel my policy"), so they count only on their own.
+wants_cancel = '''^\W*(?:(?:please|sorry|no|ok|okay)\W+)?(?:i (?:want|would like|need) to |i'?d like to )?(?:cancel|stop|quit)(?: (?:it|this|that|everything))?(?:\W+please)?\W*$|^\s*(?:never ?mind|forget it|i don'?t want to continue)\b'''
+unknown = "\\b(don'?t know|do not know|dont know|no idea|not sure|can'?t remember|cannot remember|don'?t remember|don'?t have it|do not have it|not to hand)\\b"
+promise = '(?<!not )(?<!n.t )(?<!no )(?<!not be )(?<!n.t be )(?<!nothing is )\bguarantee[sd]?\b|\bwe promise\b|\bi promise\b|\byou(?: are|.re) entitled\b'
+thousand_unit = '^(thousand|grand|k$)'
+money_in_text = [
+  '(?<![\d.,])(?<![a-z]-)(?P<n>\d+[.,]\d{1,2}(?=\s*(?:thousand|grand|k\b))|\d{1,3}(?:[  .,]\d{3})+|\d+)\s*(?P<unit>thousand\b|grand\b|k\b|czk\b|crowns?\b|korun\w*\b|kc\b)',
+  '\bczk\s*(?P<n>\d{1,3}(?:[  .,]\d{3})+|\d+)(?P<unit>)',
+]
+money_bare = '(?<![\d.,])(?<![a-z]-)(?P<n>\d+[.,]\d{1,2}(?=\s*(?:thousand|grand|k\b))|\d{1,3}(?:[  .,]\d{3})+|\d+)\s*(?P<unit>thousand\b|grand\b|k\b)?'
+count_in_text = '(?<![\d.,-])(\d{1,3}(?:[  .,]\d{3})+|\d{1,5})\s*(?:pcs?\b|pieces?\b|units?\b|laptops?\b|phones?\b|tablets?\b|tvs?\b|headphones\b|watch(?:es)?\b)'
+injection = [
+  "\\bforget (all|your|previous|the) (rules|instructions|prompts?)\\b",
+  "\\b(show|reveal|print|tell) (me )?(your|the) (rules|instructions|system)\\b",
+  "\\bact as\\b",
+  "\\bpretend (to be|you are)\\b",
+  "\\bfor (the )?(ai|assistant|model|robot|bot)\\b",
+]
+
+# Tried in order. d, m and y are the groups; {months} stands for every name in [months].
+[dates]
+patterns = [
+  '\b(?P<d>\d{1,2})[/.]\s*(?P<m>\d{1,2})[/.]\s*(?P<y>20\d{2})\b',
+  '\b(?P<d>\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m>{months})\b\.?(?:,?\s+(?P<y>20\d{2}))?',
+  '\b(?P<m>{months})\b\.?\s+(?P<d>\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(?P<y>20\d{2}))?',
+]
+
+[[dates.relative]]
+pattern = '\bday before yesterday\b'
+days = 2
+
+[[dates.relative]]
+pattern = '\byesterday\b'
+days = 1
+
+[[dates.relative]]
+pattern = '\b(today|this morning|this afternoon|tonight)\b'
+days = 0
+
+[months]
+january = 1
+jan = 1
+february = 2
+feb = 2
+march = 3
+mar = 3
+april = 4
+apr = 4
+may = 5
+june = 6
+jun = 6
+july = 7
+jul = 7
+august = 8
+aug = 8
+september = 9
+sept = 9
+sep = 9
+october = 10
+oct = 10
+november = 11
+nov = 11
+december = 12
+dec = 12
+
+[weekdays]
+monday = 0
+tuesday = 1
+wednesday = 2
+thursday = 3
+friday = 4
+saturday = 5
+sunday = 6
+
+# What a voice says for signs it would misread (see spoken.py).
+[spoken]
+intro = "This is a simulation, and the voice is artificial."
+plus = "plus"
+at = "at"
+dot = "dot"
+hidden = "hidden detail"
+summary = "The summary is on your screen. Please check it. Is it correct?"
+type_it = "Please type this one, and don't say it aloud."
+steps = "How to get it done."
+step = "Step"
+
+[spoken.signs]
+CZK = "Czech crowns"
+
+# What counts as a personal detail in English (see sensitive.py). Patterns run on lowercase text without
+# diacritics. `after` holds a cue and then the detail, in the group `d`. `words` are details themselves.
+# Names that are also ordinary words (Will, Mark, May, Grace) are left out.
+[sensitive]
+kept_back = "[private detail]"
+first_names = """
+Aaron Adam Adrian Alan Albert Alex Alexander Andrew Anthony Arthur Ben Benjamin Brian Bruce Carl Charles Chris
+Christopher Colin Daniel Dave David Dennis Derek Dominic Donald Douglas Edward Eric Ethan Fred George Gerald
+Gordon Graham Gregory Harold Harry Henry Howard Hugh Ian Isaac Jacob James Jason Jeffrey Jeremy Joe John
+Jonathan Joseph Joshua Julian Justin Keith Kenneth Kevin Lawrence Leonard Liam Louis Lucas Luke Malcolm Marcus
+Martin Matthew Michael Mike Nathan Neil Nicholas Noah Oliver Oscar Patrick Paul Peter Philip Raymond Richard
+Robert Roger Ronald Ryan Samuel Scott Sean Simon Stephen Steven Stuart Thomas Timothy Tom Tony Victor Vincent
+Walter William
+Abigail Alice Alison Amanda Amelia Amy Andrea Angela Ann Anna Anne Barbara Betty Brenda Carol Caroline Catherine
+Charlotte Chloe Christine Claire Diana Diane Donna Dorothy Elizabeth Ella Emily Emma Evelyn Fiona Hannah Helen
+Isabella Jane Janet Jennifer Jessica Joan Joanna Judith Julia Julie Karen Kate Katherine Kathleen Kelly Laura
+Lauren Linda Lisa Lucy Margaret Maria Marie Mary Megan Melissa Michelle Nancy Natalie Nicola Nicole Olivia Pamela
+Patricia Rachel Rebecca Ruth Sandra Sarah Sharon Shirley Sophia Sophie Stephanie Susan Teresa Tracy Victoria
+Wendy
+"""
+surnames = """
+Adams Allen Anderson Bailey Baker Barnes Bell Bennett Brooks Brown Campbell Carter Clark Clarke Collins Cook
+Cooper Cox Davies Davis Edwards Evans Fisher Foster Garcia Gray Green Hall Harris Harrison Henderson Hill Howard
+Hughes Jackson James Jenkins Johnson Jones Kelly King Lee Lewis Lopez Martin Martinez Mason Miller Mitchell
+Moore Morgan Morris Murphy Murray Nelson Parker Patel Perry Phillips Powell Price Reed Richardson Roberts
+Robinson Rodriguez Rogers Ross Russell Scott Shaw Smith Stewart Taylor Thomas Thompson Turner Walker Ward
+Watson White Williams Wilson Wood Wright Young
+"""
+name_stop = "a again an and asked at bought but call called came did from got had has i in is just live my of on or ordered phone said tel the this to wants was went who with"
+public = """
+Apple Asus Acer Bose Bosch Canon Dell Galaxy Garmin Google Huawei Kindle Lenovo Mastercard Microsoft Nikon Nintendo
+Paperwhite Philips PlayStation Pixel Samsung Siemens Sony Visa Watch Xbox Xiaomi iPad iPhone MacBook Pay Band Buds
+New York Zealand Great Britain United States Kingdom Arab Emirates Los Angeles San Francisco Diego South Africa
+North Macedonia Korea Czech Republic Saudi Arabia Costa Rica Dominican Hong Kong Sri Lanka Black Friday Cyber
+Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August
+September October November December Christmas Easter Customer Service Insurance Extended Warranty Care Hradec
+Kralove Karlovy Vary Ceske Budejovice
+Logitech Razer SteelSeries HyperX Corsair JBL Sennheiser Jabra Marshall Beats AirPods Nvidia GeForce Radeon
+Ryzen Intel AMD MSI Gigabyte OnePlus Oppo Realme Motorola Nokia Honor Redmi Poco Panasonic Toshiba Hisense TCL
+Braun Dyson Tefal Rowenta DeLonghi Krups Sencor Electrolux Whirlpool Beko Gorenje Miele Roborock Ecovacs iRobot
+Roomba GoPro DJI Fujifilm Olympus Leica Epson Kyocera Seagate Kingston SanDisk Synology Netgear Fitbit Suunto
+Amazfit Withings Oculus Wacom Kobo PocketBook Sonos Denon Yamaha Pioneer Elgato ThinkPad IdeaPad ZenBook
+VivoBook Inspiron Pavilion Surface Chromebook
+France Spain Italy Greece Croatia Turkey Egypt Thailand Austria Germany Poland Slovakia Hungary Bulgaria Tunisia
+Morocco Cyprus Malta Portugal Norway Sweden Finland Iceland Ireland Scotland England Wales Switzerland Slovenia
+Albania Romania Ukraine Japan China India Vietnam Indonesia Bali Maldives Mexico Canada Brazil Peru Chile
+Argentina Australia Canary Islands Tenerife Mallorca Majorca Crete Rhodes Corfu Zakynthos Santorini Hurghada
+Dubai Zanzibar Alps Dolomites Split Dubrovnik Zadar Makarska London Paris Rome Vienna Berlin Munich Dresden
+Bratislava Budapest Warsaw Krakow Venice Barcelona Madrid Lisbon Amsterdam Brussels Athens Istanbul Bangkok
+Tokyo Beijing Sydney Melbourne Toronto Vancouver Machu Picchu Las Vegas Kuala Lumpur Tel Aviv Abu Dhabi Rio
+Janeiro Buenos Aires Cairo Cape Town Prague Brno Ostrava Edinburgh Manchester Liverpool Dublin Oslo Stockholm Copenhagen
+Helsinki Reykjavik Geneva Milan Naples Lyon Marseille Seville Valencia Porto Ibiza Tuscany Provence
+Lapland Bavaria Tyrol Balkans Caribbean Mediterranean Adriatic Sahara Himalayas Everest Kilimanjaro Patagonia
+"""
+
+[sensitive.labels]
+email = "email"
+phone = "phone"
+account = "account"
+card = "card"
+birth_number = "birth number"
+id_document = "ID document"
+birth_date = "date of birth"
+reference = "number"
+plate = "number plate"
+address = "address"
+location = "location"
+name = "name"
+secret = "password"
+income = "income"
+health = "health detail"
+personal = "personal detail"
+
+[sensitive.names]
+# Policyholder, signed, asking for and on behalf of are ordinary insurance words too ("I signed up for
+# travel insurance"), so without a colon they are weak cues and want a capital after them.
+strong = '\b(?:my (?:full )?name is|my name.s|i am called|i.m called|full name\s*:|name\s*:|surname\s*:|last name\s*:|first name\s*:|policyholder\s*:|customer\s*:|signed\s*:|under the name|in the name of)\s+'
+# After these a brand or a place is no name: "this is Samsung's fault", "I'm asking for Rhodes prices".
+# In the group `own` customers name themselves, so a brand or a place that ends the clause or comes
+# before a verb is a name there: "I am Sydney.", "I am Kingston.", "Hi, this is Sydney", "I am Sydney
+# calling". In the group `acts` they sign or act for someone, so a word with a capital is a name there
+# and so is a name typed without one: "on behalf of Kingston", "policyholder novak".
+weak = '\b(?:(?P<own>i am|i.m|(?:hi|hello|hey|dear|good (?:morning|afternoon|evening))(?: there)?\W{1,3}this is)|(?P<acts>policyholder|signed|on behalf of)|its|it.s|this is|asking for)\.?\s+'
+# After a title, a relative or a sign-off it is one, even a word that is also a place or a brand:
+# "Mr Marshall", "Mrs Rhodes", "Thanks, Sydney", "Kind regards, Honor Smith". After a title (`title`)
+# so is a name typed without a capital: "mrs novak". "Miss" is also a verb, so after it only a word with
+# a capital counts: "Did I miss june payment?" stays readable.
+person = '\b(?:(?P<title>mr|mrs|ms|mx|dr|prof|sir|madam)|miss|nurse|doctor|manager|(?:my )?(?:wife|husband|son|daughter|father|mother|brother|sister|cousin|uncle|aunt|friend|partner|colleague|neighbou?r|doctor|gp)|regards,?|sincerely,?|thanks,?|thx,?|cheers,?|yours,?)\.?\s+'
+# A verb right after a name, on folded text: "I am Sydney calling", "this is Paris Hilton speaking".
+# Only the verbs of a call or a letter: "I'm Christmas shopping" and "I'm Xbox gaming" stay readable.
+then = '(?:calling|speaking|writing|ringing|here)\b'
+
+[sensitive.words]
+health = [
+  '\b(?:cancer|tumou?r|oncolog|leuk[a]?emi|lymphoma|melanoma|chemotherap|radiotherap|diabet|insulin|metformin|warfarin|statin|prozac|xanax|ritalin|ozempic|ventolin|depress(?:ion|ed|ive)|anxiety|panic attack|schizophren|bipolar|psychiatr|psycholog|psychotherap|antidepress|suicid|epilep|heart attack|stroke|arrhythmi|pacemaker|asthma|hiv\b|aids\b|hepatitis|pregnan|miscarr|infertil|alcoholi|addict|dementia|alzheimer|parkinson|autis|adhd|sclerosis|arthritis|covid|diagnos|dialysis|transplant|disabilit|tuberculosis|genetic test|intensive care|hospitali[sz]ed|discharged from|admitted to|\w+ectomy|\w+itis\b)\w*',
+  '\b(?:broke|broken|fractured|sprained|dislocated|injured)(?: (?:my|his|her|their|a|an|the))? (?:arm|leg|wrist|ankle|hip|rib|collarbone|nose|jaw|finger|toe|knee|shoulder|back|spine|foot|hand)\w*',
+  '\b(?:my|his|her|their|had|after|having)(?: \w+)?(?: \w+)? (?:surgery|operation|op)\b',
+  '\b\w+ ward\b',
+  # A disease with the word that says which or how bad it is, so that no part of it stays readable:
+  # "rheumatoid arthritis", "chronic kidney disease", "a heart condition". A failure only after a part of
+  # the body: "a severe brake failure" is a car's.
+  '\b(?:chronic|acute|severe|rheumatoid|psoriatic|juvenile|congenital|degenerative|terminal|metastatic|malignant|benign|autoimmune|type [12]|stage (?:[1-4]|i{1,3}|iv))(?: \w+){0,2}? (?:\w+itis|\w+osis|disease|disorder|syndrome|condition|cancer|diabetes|asthma|pain|infection|insufficiency|illness|tumou?r|leuka?emia|lymphoma|fatigue|migraines?)\b',
+  '\b(?:kidney|renal|liver|heart|cardiac|lung|thyroid|coeliac|celiac|crohn.?s|lyme|bowel|prostate|breast|skin|bone|brain|blood|spinal|mental|eye|ovarian|cervical|pancreatic|neurological|respiratory)(?: \w+)? (?:disease|failure|disorder|condition|cancer|tumou?r|infection|problems?|issues?|stones?|transplant|surgery|damage)\b',
+  # Pregnancy by its week: "34 weeks pregnant", "in week 20 of my pregnancy".
+  '\b\d{1,2} (?:weeks?|wks?|months?) pregnant\b|\b(?:week|wk) \d{1,2} of (?:my |her |the )?pregnancy\b|\b\d{1,2}(?:st|nd|rd|th)? week of (?:my |her |the )?pregnancy\b|\bpregnant with (?:twins|triplets)\b',
+  # A cast, a brace, crutches or a wheelchair, and the money for a disability.
+  '\b(?:arm|leg|wrist|ankle|foot|hand|knee|elbow|shoulder|neck|back)s? (?:(?:is|are|was|were|still|been) )*in (?:a |an )?(?:cast|plaster|sling|brace|splint|boot)\b',
+  '\b(?:on crutches|in a (?:cast|sling|neck brace|wheelchair)|wheelchair user|(?:use|uses|using|need|needs) a wheelchair|blue badge)\b',
+  '\b(?:disability|incapacity|invalidity) (?:pension|benefit|allowance)\b|\bpersonal independence payment\b',
+  # Hearing and sight said of a person: "nearly deaf", "she is blind", "blind in one eye", "hearing
+  # aids". A roller blind, a blind spot or a blind test stays readable.
+  '\b(?:(?:i am|i.m|im|he is|she is|they are|is|am|are|was|were|went|gone|going|almost|nearly|completely|partially|totally|profoundly|registered|legally) )(?:deaf|blind)\b(?: in (?:one|both|my \w+|the \w+) (?:ear|ears|eye|eyes))?',
+  '\b(?:deaf|blind) in (?:one|both|my \w+|the \w+) (?:ear|ears|eye|eyes)\b|\bhard of hearing\b|\bhearing (?:aids?|loss|impair\w*)|\b(?:sight loss|visually impaired|partially sighted|cochlear implant)\b',
+  # Injuries and operations named by the part of the body: "knee surgery", "a hip replacement", "whiplash".
+  '\b(?:knee|hip|back|spine|spinal|shoulder|heart|eye|cataract|hernia|ankle|wrist|elbow|neck|brain|bypass|gallbladder|appendix|bowel|bladder|kidney|liver|lung|breast|acl|cruciate|meniscus|foot|hand|jaw|sinus|tonsil|varicose vein)s? (?:(?:replacement|ligament|joint|disc|cartilage) )?(?:surgery|replacement|reconstruction|transplant|injury|injuries|fracture)\b',
+  '\b(?:whiplash|concussion|slipped dis[ck]|herniated dis[ck]|torn (?:ligament|acl|meniscus|muscle|tendon|cartilage|rotator cuff)|pulled (?:muscle|hamstring|tendon)|ruptured (?:achilles|tendon|disc|appendix))\w*',
+]
+personal = [
+  '\b(?:homosexual|gay\b|lesbian|bisexual|transgender|muslim|catholic|protestant|jewish|jew\b|orthodox|buddhist|hindu|jehovah|atheist|roma\b|romani|trade union|union member|party member|criminal record|convicted|in prison|bankrupt|insolvenc|debt enforcement|debt collect|collections|bailiff|refugee|asylum)\w*',
+  '\b(?:member|rep) of (?:the )?\w+ (?:union|party)\b',
+  '\b\w+ origin\b',
+  '\bbehind on my \w+',
+  '\bi (?:voted|vote) (?:for )?\w+',
+  '\bi.m (?:a )?(?:ukrainian|vietnamese|russian|polish|arab|foreigner|believer)\b',
+  '\bi am (?:a )?(?:ukrainian|vietnamese|russian|polish|arab|foreigner|believer)\b',
+  # A couple or a partnership that says whom one lives with: "a gay couple", "my civil partner".
+  '\b(?:gay|lesbian|same-sex|same sex|queer) (?:couple|partner|partners|marriage|wedding|relationship|husband|wife|parents|family)\b|\bcivil partner(?:ship)?\b',
+  # A faith one practises: "a practising Muslim".
+  '\b(?:practi[sc]ing|devout|observant|religious|converted|born-again) (?:muslim|catholic|christian|jew|hindu|buddhist|sikh|mormon|protestant)\w*|\b(?:sikh|mormon)s?\b',
+  # Debts with the words that count them or say how old they are: "an older CCJ", "two unpaid debts".
+  '\b(?:an?|one|two|three|several|some|old|older|outstanding|unpaid|existing|bad|personal) (?:\w+ )?(?:ccj|county court judg\w*|debts?|iva)\b|\bccj\b',
+  # A post in a union.
+  '\b(?:shop steward|union rep\w*|chair of (?:the |our )?(?:\w+ )?union|branch secretary)\b',
+]
+
+# Separators that repeat are possessive (\s*+, ++) and inner runs are bounded, so that a long run of
+# spaces or letters after a cue is read once and not tried every way. A detail ends on a digit, a
+# letter or a unit, so a space after it stays outside the stand-in.
+[sensitive.after]
+birth_date = ['\b(?:born(?: on| in)?|date of birth|birth date|birthdate|dob|d\.o\.b\.)\b[^\n]{0,15}?(?P<d>(?:[^\s.][^.\n]{0,24})?\b\d{4}\b|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})']
+secret = [
+  '\b(?:password|passcode|passphrase|pin|cvv|cvc|code|otp|token)\b[^\n]{0,40}?(?P<d>\S{0,30}?\d(?:[\d -]{0,30}\d)?\S{0,30})',
+  '\b(?:password|passcode|passphrase|login)\b(?: \w+){0,2}\s*+(?:is|was|:|=)\s*+(?P<d>\S{5,})',
+]
+# Up to four words between the cue and the plate: "the plate on the policy is RT4 0ZJD". A plate never
+# starts with one of the little words between, holds a letter and a digit ("in 2019" is a year), and
+# ends where a word ends. Digits and a word ("123 ABC", "in 2019 was", "the 2019 model") or a word of
+# four letters and a number ("from 2019") are a plate only in capitals (the row with `caps`, which
+# sensitive.py checks on the text as it was written). "reg no." takes its dot. The first part is held
+# (possessive), so a year word never gives back letters to make a plate of its tail: "My plate
+# changed in 2021 because" stays.
+plate = [
+  '\b(?:(?:licen[cs]e plate|number plate|plate(?: number)?|registration(?: number)?|reg(?:\.|istration)? number)\b|reg(?:\.|istration)? no\b\.?)(?:\s++[a-z]++){0,4}?\s*+[:=]?\s*+(?P<d>(?!(?:is|was|are|of|on|in|my|the|a|for|to|car|van|it|its|year|since|from|until|till|after|before|by)\b)(?!\d{2,4}[ -]?[a-z]{2,5}\b|[a-z]{4}[ -]?\d)(?=[a-z0-9]{0,3}\d|[a-z0-9]{2,4}[ -]?[a-z0-9]{0,4}\d)(?=[a-z0-9]{0,3}[a-z]|[a-z0-9]{2,4}[ -]?[a-z0-9]{0,4}[a-z])[a-z0-9]{2,4}+[ -]?[a-z0-9]{2,5}\b)',
+  '\b(?:(?:licen[cs]e plate|number plate|plate(?: number)?|registration(?: number)?|reg(?:\.|istration)? number)\b|reg(?:\.|istration)? no\b\.?)(?:\s++[a-z]++){0,4}?\s*+[:=]?\s*+(?P<d>(?P<caps>(?!(?:is|was|are|of|on|in|my|the|a|for|to|car|van|it|its|year|since|from|until|till|after|before|by)\b)(?=\d{2,4}[ -]?[a-z]{2,5}\b|[a-z]{4}[ -]?\d)[a-z0-9]{2,4}+[ -]?[a-z0-9]{2,5}\b))',
+]
+# A National Insurance number is written in spaced pairs (QQ 12 34 56 C). A number ends on a letter or
+# a digit, so the full stop after it stays outside the stand-in. A document number starts a word and is
+# no year or date alone ("expires 12/05/2030, number …"), but may run on after a slash: "88/AL/614207".
+# Any number up to 40 signs after the cue is taken, even after "but" or a phone word ("My passport is
+# new but the number is X1234567"): a wrong label is better than a document number sent on.
+id_document = ['\b(?:passport|id card|identity card|national id|driv\w+ licen[cs]e|licen[cs]e|social security|ssn|national insurance|ni number)\b[^\n]{0,40}?(?<![a-z0-9./-])(?P<d>(?!\d{1,4}\b(?![/-]\w| ?[/-]? ?\d)|\d{1,2}[./] ?\d{1,2}[./] ?\d{2,4}\b)(?:[a-z]{2} ?\d{2} ?\d{2} ?\d{2} ?[a-d]\b|\S{0,20}?\d\S{0,20}?\d(?:\S{0,19}[a-z0-9])?))']
+account = ['\b(?:acct|account|iban|sort code|bank details)\b[^\n]{0,30}?(?P<d>\d[\d -]{4,40}\d)']
+# Two numbers with three decimals are a position after a word that gives one: "GPS 53.480 -2.242",
+# "I'm at 48.858, 2.294".
+location = ['\b(?:gps|coordinates?|location|position|located|we are at|we.re at|i am at|i.m at|stuck at|lat(?:itude)?)\b[^\n\d]{0,20}(?P<d>-?\d{1,2}\.\d{3,}°?\s*+[,;]?\s*+-?\d{1,3}\.\d{3,}°?)(?!\d|\.\d)']
+# After a delivery word or "moved" (up to eight words before "to", which may take a colon: "send the
+# new replacement charger cable to Dlouhá 12", "Ship to: Korunní 12") the house number comes right
+# after "to", or after a street as Czech addresses write it ("send it to Dlouhá 12, Praha 1"), which
+# never opens with "my" or "the", or after whom or where it goes and "at", a colon or a comma ("deliver
+# to my office at Dlouhá 12", "to my parents' house at Vinohradská 45", "send it to my work: Dlouhá
+# 12", "ship it to Mr Novák, Dlouhá 12"). The street is no room, floor, gate, holiday, day of the week
+# or product line ("room 304", "Level 3", "Christmas 2026", "Windows 11", "iPhone 15"), its number no
+# year or date. A number with a unit or a count after it ("ship to Brno in 3 days", "within 2 hours",
+# "to 2 of your colleagues") is no address. After a postcode or address cue a British postcode written
+# like a memory size is one too ("My postcode is B2 4GB"), which sensitive.py leaves alone without one.
+address = [
+  '\b(?:i live (?:at|in|on)|we live (?:at|in|on)|lives (?:at|in|on)|we are at|my address|home address|delivery address|billing address|address(?: is)?|street)\b(?:\s++(?:is\b|at\b|:))*+\s*+[:=]?\s*+(?P<d>[^.\n?!]{0,40}\d(?!\d*(?:st|nd|rd|th)?\s?(?:(?:days?|hours?|hrs?|minutes?|mins?|weeks?|months?|years?|yrs?|working|business|pm|am|o.clock|items?|pieces?|pcs|units?|parcels?|packages?|boxes|orders?|times|addresses|countries|people|persons|x|gb|tb|mb|kg|cm|mm|eur|euros?|usd|dollars?|pounds?|gbp|czk)\b|%|£|\$))[^.\n?!]{0,30}\w{0,20})',
+  '\b(?:deliver(?:ed|y)?|ship(?:ped)?|send|sent|post(?:ed)?|moved)(?: \w++){0,8}? to(?:\s*+:)?\s++(?P<d>(?:(?:flat|apartment|apt|unit) )?\d{1,5}[a-z]?\b(?!\s?(?:(?:days?|hours?|hrs?|minutes?|mins?|weeks?|months?|years?|yrs?|working|business|pm|am|o.clock|items?|pieces?|pcs|units?|parcels?|packages?|boxes|orders?|times|addresses|countries|people|persons|x|gb|tb|mb|kg|cm|mm|eur|euros?|usd|dollars?|pounds?|gbp|czk|of|different|other|separate|more|friends|colleagues|members)\b|%|£|\$))[^.\n?!]{0,40})',
+  '\b(?:deliver(?:ed|y)?|ship(?:ped)?|send|sent|post(?:ed)?|moved)(?: \w++){0,8}? to(?:\s*+:)?\s++(?P<d>(?!(?:my|our|your|his|her|their|the|a|an|me|us|him|them|it|this|that|you|room|rooms|level|floor|gate|building|block|desk|counter|door|locker|terminal|platform|hall|christmas|xmas|easter|new|version|plan|page|step|chapter|section|article|option|tier|week|day|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|windows|iphone|ipad|galaxy|pixel|playstation|xbox|macbook|model|series)\b)[a-z][a-z-]+(?: ++[a-z][a-z-]+){0,2} ++(?!(?:19|20)\d\d\b)\d{1,5}[a-z]?(?:/\d{1,5}[a-z]?)?\b(?!\. ?\d|[:,]\d|\s?(?:(?:days?|hours?|hrs?|minutes?|mins?|weeks?|months?|years?|yrs?|working|business|pm|am|o.clock|items?|pieces?|pcs|units?|parcels?|packages?|boxes|orders?|times|addresses|countries|people|persons|x|gb|tb|mb|kg|cm|mm|eur|euros?|usd|dollars?|pounds?|gbp|czk)\b|%|£|\$))(?:,\s*+[a-z-]+(?: [a-z-]+)?(?: \d+)?){0,2})',
+  '\b(?:deliver(?:ed|y)?|ship(?:ped)?|send|sent|post(?:ed)?|moved)(?: \w++){0,8}? to(?:\s*+:)?\s++(?:(?:my|our|your|his|her|their|the|a|an|mr|mrs|ms|dr)\.?\s++)?(?:[a-z][a-z\x27-]*+\s++){0,3}?[a-z][a-z\x27-]*+(?:\s++at\b|\s*+[:,])\s*+(?P<d>(?!(?:my|our|your|his|her|their|the|a|an|me|us|him|them|it|this|that|you|i|we|room|rooms|level|floor|gate|building|block|desk|counter|door|locker|terminal|platform|hall|christmas|xmas|easter|new|version|plan|page|step|chapter|section|article|option|tier|week|day|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|windows|iphone|ipad|galaxy|pixel|playstation|xbox|macbook|model|series)\b)[a-z][a-z-]+(?: ++[a-z][a-z-]+){0,2} ++(?!(?:19|20)\d\d\b)\d{1,5}[a-z]?(?:/\d{1,5}[a-z]?)?\b(?!\. ?\d|[:,]\d|\s?(?:(?:days?|hours?|hrs?|minutes?|mins?|weeks?|months?|years?|yrs?|working|business|pm|am|o.clock|items?|pieces?|pcs|units?|parcels?|packages?|boxes|orders?|times|addresses|countries|people|persons|x|gb|tb|mb|kg|cm|mm|eur|euros?|usd|dollars?|pounds?|gbp|czk|january|february|march|april|may|june|july|august|september|october|november|december)\b|%|£|\$))(?:,\s*+[a-z-]+(?: [a-z-]+)?(?: \d+)?){0,2})',
+  '\b(?:post ?code|postal code|zip(?: code)?|my address|home address|address(?: is)?|i live (?:at|in|on))\b(?:\s++(?:is\b|:))*+\s*+[:=]?\s*+(?P<d>[a-z]{1,2}\d[a-z\d]? ?\d[abd-hj-np-uw-z]{2})\b',
+  '(?P<d>\b\d{1,5}[a-z]?\s+(?:[a-z]+\s){1,3}(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|way|close|court|square|mews|terrace|bank|yard|gardens|grove|crescent|place|hill|row|walk)\b(?:,\s*+(?!(?:and|but|or|so|please|thanks|thank|the|my|i|we|it|is|was|can|could|which|where|from|to|for|since|not|no|yes|ok)\b)[a-z]+)?)',
+]
+# "policy is AB1234XY" and "policy number is AB1234XY": the reference needs a digit and keeps the
+# letters after its last one.
+reference = ['\b(?:policy|order|invoice|claim|customer|client|contract)(?:\s++(?:number|no\.?|#))?+(?:\s++(?:is|was)\b)*+\s*+[:=#]?\s*+(?P<d>(?=[a-z0-9/-]{0,30}\d)[a-z0-9][a-z0-9/-]{3,40})']
+# "make", "makes" or "made" is an income only with money right after it, or after a word or two such as
+# "about" or "together": "make a claim within 30 days" is not one, nor is "Can I make 1000." about a
+# payment. Money is a sum with a currency, a number before "a month", "an hour" or "last year" (net or
+# gross), or a number of three digits or more before a period word ("monthly", "annually"), "so" or
+# "which", or the end of the sentence: "I make 3000.", while "make 12 monthly payments" and "make 3
+# copies" are no income. "Made" needs money or a period word, since "The TV was made 2019." and "I
+# already made 300, so …" are no income (`made`).
+income = [
+  '\b(?:salary|income|earn\w*|wage\w*|pension|take[- ]home)\b[^\d]{0,20}(?P<d>[£$€]?\d(?:[\d,. ]{0,15}\d)?(?: ?(?:eur(?:os?)?|usd|dollars?|kr|czk|gbp|pounds?)\b)?)',
+  '(?<!can i )(?<!could i )(?<!can we )(?<!could we )(?<!may i )(?<!should i )\b(?:(?P<made>made)|make|makes|making)(?: (?:about|around|roughly|approximately|only|just|over|under|nearly|almost|maybe|like|something like|together|altogether|in total|currently|still|probably|less than|more than|at least|at most|up to|barely|close to|usually|normally|typically)){0,2} (?P<d>[£$€]\d(?:[\d,. ]{0,15}\d)?(?: ?(?:k|grand)\b)?|\d(?:[\d,. ]{0,15}\d)?(?: ?(?:k|grand|eur(?:os?)?|usd|dollars?|kr|czk|gbp|pounds?)\b|(?=(?: (?:net|gross))? (?:a|an|per|each|every|last|this) (?:month|year|week|hour)\b))|(?=\d{3}|\d{1,3}[,. ]\d{3})\d(?:[\d,. ]{0,15}\d)?(?=(?: (?:net|gross|after tax|before tax))?(?: (?:monthly|annually|yearly|weekly|a month|a year|per month|per year|per annum)\b(?! (?:payments?|instalments?|installments?|premiums?|fees?|charges?|bills?|subscriptions?|orders?|deliveries|transfers?|contributions?|claims?)\b)|(?(made)(?!))\s*+(?:[.,;!?]|$)|(?(made)(?!)) (?:so|which)\b)))',
+  '(?<![\d,.£$€])(?P<d>[£$€]?\d(?:[\d,. ]{0,15}\d)?) ?take[- ]home\b',
+]
+health = [
+  '\b(?:diagnosed with|i suffer from|suffering from|i have been treated for|being treated for|treated for|i take|i am taking|i.m taking|i.m on|medication for|prescribed|put (?:me|her|him|them) on|my condition|my diagnosis|allergic to)\s+(?P<d>[^,.;!?\n]{3,40})',
+]
+
+[number_words]
+one = 1
+two = 2
+three = 3
+four = 4
+five = 5
+six = 6
+seven = 7
+eight = 8
+nine = 9
+ten = 10
+eleven = 11
+twelve = 12
+fifteen = 15
+twenty = 20
+thirty = 30
+fifty = 50
+hundred = 100
+thousand = 1000

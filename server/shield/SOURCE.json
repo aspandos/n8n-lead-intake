@@ -1,0 +1,23 @@
+{
+  "source": "../insurer-assistant-demo/assistant",
+  "synced": "2026-12-03T17:54:54.195Z",
+  "files": {
+    "assistant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assistant/czech.py": "a17367bb5ccc62993682d14001e8e8acc81d48ade4957752df427226b08e70a1",
+    "assistant/english.py": "fedfd77b3f0a541f670c4487a47fb290aee43e649e57c91a7ae663c09dadc4f6",
+    "assistant/lang/__init__.py": "f5cc523f37a7c2f0edc1c73abb917f942176f57505172d1516273a4a66a58a90",
+    "assistant/lang/cs.toml": "913578fd2644917cadd88d693a68ac8b1425132299594c611b65583f9776b192",
+    "assistant/lang/en.toml": "a58a8eb89505dd0e6444b4e052aacac4bef3ae11ae3cc0d47ede8b56f6e524ef",
+    "assistant/lang/more_first_names.txt": "203cbc73321b5a4896bfaabb284f606f9bcaf5d2403d82758db99a295b3e820b",
+    "assistant/lang/world_names.txt": "23867b63f6a3fc4ab6025b0158f6d0699fbe69a6dc5dea02b240f64ff4ca5d23",
+    "assistant/sensitive.py": "999b4385967f6cdaa2b7374f88069b5336129c9c0daa2bda722a789e11f7e105"
+  },
+  "filter": "7a1f0f5cc5275ff5e009b4d14d49488028c303a2654dee28c6028db149dfab85",
+  "git": {
+    "commit": "92931265ddf2fd64e839741058002ad6b8071dc2",
+    "note": "every copied file was tracked and unchanged at this commit"
+  },
+  "licence": "The owner's own work, copied from their insurer-assistant-demo repo; in this repo it falls under this repo's MIT licence (LICENSE).",
+  "python": ">=3.11",
+  "note": "Written by scripts/sync-shield.js. Never edit vendor/ by hand: change the filter in the insurer repo, then sync and review the diff. files: SHA-256 of each vendored file's LF text, by its path under vendor/. filter: SHA-256 of the lines '<sha256>  <path>' sorted by path, each ending in a newline. server.py recomputes it at start and build.js writes it into config.versions.filter."
+}

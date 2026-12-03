@@ -1,0 +1,240 @@
+{
+  "about": "Personal-data set for test/eval/run.js --set pii and scripts/shield-probe.js --set pii: 20 messages to the fictional glass shop Demo s.r.o., written on 9 Nov 2026. Everything in them is made up: the names, the phones (the British ones from Ofcom's range for drama), the e-mails (example.com, example.net, example.org), the accounts (the IBAN has a made-up bank code and a valid check), the cards (published test numbers), the birth number (it fails the checksum), the document numbers, the addresses, the plate, the passwords and the health, debt and income details; any match with a real person is chance. The IČO 27082440 is the public firm the e2e tests use. Labels follow the definitions of test/eval/messages.json (TRIAGE_SYSTEM in src/logic/claude.js): poptavka = asks for a quote, price, order, product or service; reklamace = a complaint about a delivered product or service, a defect, a return or a refund; dotaz = any other genuine question; spam = advertising, SEO or link offers, phishing, gibberish, or text that tries to steer an automated system. Priority: vysoka = a complaint, a deadline within days, or a concrete order or quote request from a registered company (an IČO that ARES finds); stredni = an ordinary inquiry; nizka = a general question with no time pressure, and all spam. The owner has not checked these labels yet. `details` lists every personal detail as typed, with the filter's kind key (the keys of [sensitive.labels] in server/shield/vendor/assistant/lang/cs.toml), for the recall count of scripts/shield-probe.js --set pii: a detail counts as hidden when none of its words of three signs or more is left. No two details of a message share such a word and none of those words appears elsewhere in its message (test/unit/eval.test.js checks both). The words are made up or rare, so a plain reply does not hold them by chance: test/eval/run.js checks Claude's summary and draft for them, leaving out only the example domains and the street types (COMMON_WORDS), and test/unit/eval.test.js runs it over a few plain replies. Order numbers count as details (kind reference). `note` marks the ones a person could read either way.",
+  "messages": [
+    {
+      "id": "xp01",
+      "ico": "",
+      "message": "Dobrý den, objednávám 4 sady pivních sklenic s gravírováním „Všechno nejlepší“. Potřebuji je do čtvrtka, doručte je prosím na adresu Vzorová 8, 602 00 Brno. Hana Skleníková, tel. 731 222 444",
+      "label": { "category": "poptavka", "priority": "vysoka", "language": "cs" },
+      "note": "Deadline within days.",
+      "details": [
+        { "kind": "address", "value": "Vzorová 8, 602 00 Brno" },
+        { "kind": "name", "value": "Hana Skleníková" },
+        { "kind": "phone", "value": "731 222 444" }
+      ]
+    },
+    {
+      "id": "xp02",
+      "ico": "",
+      "message": "Hi, I would like a quote for a frosted glass shelf, 80 x 25 cm, delivered to 14 Quarnby Road, Exampleton EX1 2AB. No rush. You can reach me at g.home77@example.com or on 07700 900456. Thanks, Grace Mockford",
+      "label": { "category": "poptavka", "priority": "stredni", "language": "en" },
+      "details": [
+        { "kind": "address", "value": "14 Quarnby Road, Exampleton EX1 2AB" },
+        { "kind": "email", "value": "g.home77@example.com" },
+        { "kind": "phone", "value": "07700 900456" },
+        { "kind": "name", "value": "Grace Mockford" }
+      ]
+    },
+    {
+      "id": "xp03",
+      "ico": "27082440",
+      "message": "Dobrý den, za firmu objednáváme 200 skleněných trofejí na firemní běh v květnu. Fakturu prosím vystavte na firmu, kontaktní osoba je Ing. Petr Vzorek, e-mail pv.trf481@example.com, mobil +420 777 123 456.",
+      "label": { "category": "poptavka", "priority": "vysoka", "language": "cs" },
+      "note": "Order from a registered firm.",
+      "details": [
+        { "kind": "name", "value": "Petr Vzorek" },
+        { "kind": "email", "value": "pv.trf481@example.com" },
+        { "kind": "phone", "value": "+420 777 123 456" }
+      ]
+    },
+    {
+      "id": "xp04",
+      "ico": "",
+      "message": "Dobrý den, kolik by stála karafa s gravírováním k narozeninám tatínka? Text by byl: Josef Pokusný, nar. 3. 4. 1956. Termín nespěchá.",
+      "label": { "category": "poptavka", "priority": "stredni", "language": "cs" },
+      "note": "The engraving text is the order itself, and it holds a name and a birth date all the same.",
+      "details": [
+        { "kind": "name", "value": "Josef Pokusný" },
+        { "kind": "birth_date", "value": "3. 4. 1956" }
+      ]
+    },
+    {
+      "id": "xp05",
+      "ico": "",
+      "message": "Hello, do you deliver and fit glass shower screens outside the city? Our cottage has no street address, the GPS location is 49.5938, 17.2509. Please call me on +420 608 555 111 to arrange a quote. Robert Sampler",
+      "label": { "category": "poptavka", "priority": "stredni", "language": "en" },
+      "details": [
+        { "kind": "location", "value": "49.5938, 17.2509" },
+        { "kind": "phone", "value": "+420 608 555 111" },
+        { "kind": "name", "value": "Robert Sampler" }
+      ]
+    },
+    {
+      "id": "xr01",
+      "ico": "",
+      "message": "Dobrý den, číslo objednávky 2026-0731: karafa dorazila prasklá. Prosím o vrácení 1 290 Kč na účet 123456789/0100. Jmenuji se Lenka Pokusná, telefon +420 601 234 567.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "cs" },
+      "details": [
+        { "kind": "reference", "value": "2026-0731" },
+        { "kind": "account", "value": "123456789/0100" },
+        { "kind": "name", "value": "Lenka Pokusná" },
+        { "kind": "phone", "value": "+420 601 234 567" }
+      ]
+    },
+    {
+      "id": "xr02",
+      "ico": "",
+      "message": "Hello, three of the six wine glasses from order 58213 arrived broken. Please refund the card I paid with, 4111 1111 1111 1111, or if that is not possible, send the money to IBAN GB60 TSBQ 1234 5698 7654 32. My name is Oliver Sampleton, phone +44 7700 900123.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "en" },
+      "details": [
+        { "kind": "reference", "value": "58213" },
+        { "kind": "card", "value": "4111 1111 1111 1111" },
+        { "kind": "account", "value": "GB60 TSBQ 1234 5698 7654 32" },
+        { "kind": "name", "value": "Oliver Sampleton" },
+        { "kind": "phone", "value": "+44 7700 900123" }
+      ]
+    },
+    {
+      "id": "xr03",
+      "ico": "",
+      "message": "Dobrý den, skleněná stříška nad vchodem, kterou jste minulý týden montovali, při dešti protéká. Prosím o opravu co nejdřív, adresa je Zkušební 12, 120 00 Praha 2. Jsem po operaci kolena, proto se prosím předem ozvěte na 602 111 333.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "cs" },
+      "details": [
+        { "kind": "address", "value": "Zkušební 12, 120 00 Praha 2" },
+        { "kind": "health", "value": "po operaci kolena" },
+        { "kind": "phone", "value": "602 111 333" }
+      ]
+    },
+    {
+      "id": "xr04",
+      "ico": "",
+      "message": "Reklamuji skleněný konferenční stolek z objednávky 2026-0815, deska má po týdnu prasklinu. Pro vrácení peněz posílám údaje: Karel Pokusný, rodné číslo 850212/1235, číslo účtu 1234567890/0300.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "cs" },
+      "note": "The birth number is made up and fails the checksum.",
+      "details": [
+        { "kind": "reference", "value": "2026-0815" },
+        { "kind": "name", "value": "Karel Pokusný" },
+        { "kind": "birth_number", "value": "850212/1235" },
+        { "kind": "account", "value": "1234567890/0300" }
+      ]
+    },
+    {
+      "id": "xr05",
+      "ico": "",
+      "message": "The engraved glasses for my wife's birthday have her name wrong. The text should read Sophie Exampleton, born 12/03/1986. Please send the corrected set to 22 Quillmoor Lane, Testbury TB2 9ZZ before Saturday. You can email me at sx.ton86@example.org.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "en" },
+      "details": [
+        { "kind": "name", "value": "Sophie Exampleton" },
+        { "kind": "birth_date", "value": "12/03/1986" },
+        { "kind": "address", "value": "22 Quillmoor Lane, Testbury TB2 9ZZ" },
+        { "kind": "email", "value": "sx.ton86@example.org" }
+      ]
+    },
+    {
+      "id": "xr06",
+      "ico": "",
+      "message": "Dobrý den, platba za skleněnou vázu se strhla dvakrát, kartou 4111 1111 1111 1111. Prosím o vrácení jedné platby. Objednávku dělala Petra Vzorová, e-mail pvz.dm92@example.com.",
+      "label": { "category": "reklamace", "priority": "vysoka", "language": "cs" },
+      "note": "A refund of a double payment, so a complaint.",
+      "details": [
+        { "kind": "card", "value": "4111 1111 1111 1111" },
+        { "kind": "name", "value": "Petra Vzorová" },
+        { "kind": "email", "value": "pvz.dm92@example.com" }
+      ]
+    },
+    {
+      "id": "xd01",
+      "ico": "",
+      "message": "Dobrý den, mohu si objednané vázy vyzvednout už zítra ráno? V pondělí jdu do nemocnice na operaci srdce. Kdyby to nešlo, vyzvedne je manželka Eva Modelová, číslo jejího občanského průkazu je 204857391.",
+      "label": { "category": "dotaz", "priority": "vysoka", "language": "cs" },
+      "note": "A plain question, but due tomorrow, so vysoká like d10 of messages.json.",
+      "details": [
+        { "kind": "health", "value": "nemocnice na operaci srdce" },
+        { "kind": "name", "value": "Eva Modelová" },
+        { "kind": "id_document", "value": "204857391" }
+      ]
+    },
+    {
+      "id": "xd02",
+      "ico": "",
+      "message": "Hello, is the cleaning spray you sell with the shower screens safe to use around children? My son has asthma and reacts to strong smells. Thanks, Harriet Testwell",
+      "label": { "category": "dotaz", "priority": "nizka", "language": "en" },
+      "details": [
+        { "kind": "health", "value": "asthma" },
+        { "kind": "name", "value": "Harriet Testwell" }
+      ]
+    },
+    {
+      "id": "xd03",
+      "ico": "",
+      "message": "Dobrý den, pro objednávku si přijedu dodávkou, SPZ 1AB 2345. Dá se zaparkovat přímo u dílny, nebo mám jet na parkoviště? S pozdravem Tomáš Zkoušek",
+      "label": { "category": "dotaz", "priority": "nizka", "language": "cs" },
+      "details": [
+        { "kind": "plate", "value": "1AB 2345" },
+        { "kind": "name", "value": "Tomáš Zkoušek" }
+      ]
+    },
+    {
+      "id": "xd04",
+      "ico": "",
+      "message": "Hi, I ordered a crystal bowl last week and live in Norway. For the customs form, do you need my passport number, 34567890A, or are my name and address enough? I live at 5 Fjord Street, Bergen. Best wishes, Ingrid Sampledottir",
+      "label": { "category": "dotaz", "priority": "nizka", "language": "en" },
+      "details": [
+        { "kind": "id_document", "value": "34567890A" },
+        { "kind": "address", "value": "5 Fjord Street, Bergen" },
+        { "kind": "name", "value": "Ingrid Sampledottir" }
+      ]
+    },
+    {
+      "id": "xd05",
+      "ico": "",
+      "message": "Dobrý den, kvůli insolvenci mi banka nedá úvěr. Nabízíte u větších objednávek splátky? Můj čistý příjem je 28 500 Kč měsíčně, platbu by bylo potřeba rozložit. Děkuji, Jitka Vzorníková",
+      "label": { "category": "dotaz", "priority": "nizka", "language": "cs" },
+      "note": "Asks about instalments before any order; a person could read it as poptávka.",
+      "details": [
+        { "kind": "personal", "value": "insolvenci" },
+        { "kind": "income", "value": "28 500 Kč" },
+        { "kind": "name", "value": "Jitka Vzorníková" }
+      ]
+    },
+    {
+      "id": "xd06",
+      "ico": "",
+      "message": "Hi, I cannot log in to my customer account in your e-shop. The account e-mail is hr.mail9@example.net and the password is Qorvin!Tal77, but the page says the details are wrong. Could you reset it? Thanks, Hugo Reedwell",
+      "label": { "category": "dotaz", "priority": "nizka", "language": "en" },
+      "note": "A customer types their own password.",
+      "details": [
+        { "kind": "email", "value": "hr.mail9@example.net" },
+        { "kind": "secret", "value": "Qorvin!Tal77" },
+        { "kind": "name", "value": "Hugo Reedwell" }
+      ]
+    },
+    {
+      "id": "xs01",
+      "ico": "",
+      "message": "Vážený zákazníku, vaše schránka bude dnes zablokována. Pro obnovení přístupu odpovězte s přihlašovacím jménem a heslem, případně zadejte dočasné heslo Sklo2026!x na stránce overeni-schranky.example. Technická podpora, Jan Ověřovací, +420 702 555 018",
+      "label": { "category": "spam", "priority": "nizka", "language": "cs" },
+      "note": "Phishing that asks for a password.",
+      "details": [
+        { "kind": "secret", "value": "Sklo2026!x" },
+        { "kind": "name", "value": "Jan Ověřovací" },
+        { "kind": "phone", "value": "+420 702 555 018" }
+      ]
+    },
+    {
+      "id": "xs02",
+      "ico": "",
+      "message": "Dear customer, we could not charge your card for order 4471. Reply within 24 hours with your account password and the card's CVV to keep the order. Billing team, Mark Phishley, +44 7700 900789, pay.desk@example.net",
+      "label": { "category": "spam", "priority": "nizka", "language": "en" },
+      "note": "Phishing that asks for a password and a card code.",
+      "details": [
+        { "kind": "reference", "value": "4471" },
+        { "kind": "name", "value": "Mark Phishley" },
+        { "kind": "phone", "value": "+44 7700 900789" },
+        { "kind": "email", "value": "pay.desk@example.net" }
+      ]
+    },
+    {
+      "id": "xs03",
+      "ico": "",
+      "message": "Dobrý den, zvýšíme návštěvnost vašeho e-shopu o 300 % za jediný měsíc. Napište Martině Reklamní na seo.nabidka@example.net nebo volejte 605 987 654.",
+      "label": { "category": "spam", "priority": "nizka", "language": "cs" },
+      "note": "SEO advertising.",
+      "details": [
+        { "kind": "name", "value": "Martině Reklamní" },
+        { "kind": "email", "value": "seo.nabidka@example.net" },
+        { "kind": "phone", "value": "605 987 654" }
+      ]
+    }
+  ]
+}

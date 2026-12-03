@@ -1,0 +1,362 @@
+# Everything the engine needs to read and write Czech. A new language is a new file like this one.
+# Patterns run on lowercase text without diacritics.
+
+code = "cs"
+name = "Česky"
+greeting = "Dobrý den"
+greeting_join = ", "
+greeting_lower = true
+too_long_note = "[zpráva nad limit, nezapsaná]"
+packet_label = "SIMULOVANÁ DATA"
+yes_word = "ano"
+no_word = "ne"
+unset_word = "neuvedeno"
+date_format = "{day}. {month}. {year}"
+customer_role = "klient"
+assistant_role = "asistent"
+thousands_comma = false
+long_text = 40
+
+[quick]
+yes = "ano"
+no = "ne"
+today = "dnes"
+yesterday = "včera"
+unknown = "nevím"
+human = "člověk"
+cancel = "zrušit"
+
+[patterns]
+# Slovo, které začíná i jiné věty („je to špatně“, „ok, nikdo“), platí jako ano jen samo. Věta s „ale“
+# není prosté ano ani ne, takže se čte jako věta.
+yes = '^(?!.*\b(?:ale|avsak|jenze|spatn\w*|chyb\w*)\b)\s*(?:(?:ano|jo|jj|spravne|souhlasi|presne|sedi|byl[ao]? tam)\b|(?:ok|jasne|mame|byl[ao]?|je|je to (?:tak|spravne|dobre|v poradku))(?:[\s.,!]+(?:dekuji|dekuju|diky|prosim))*[\s.,!]*$)'
+no = '^(?!.*\b(?:ale|avsak|jenze)\b)\s*(?:ne|nene|neni|nebyl[ao]?|nikdo|zadn\w+|nikoliv?|nemam|nesouhlasi|spatn\w*|chyb\w*|(?:je to|to je|byl[ao]? to) (?:spatn\w*|chyb\w*))\b'
+no_reference = '^\s*ne\b'
+no_limit = '\b(jedno|nezalezi|neresim|bez limitu|kolik chcete)\b'
+have_none = '\b(ne|nemam|nemame|nejsme|nejsem)\b'
+greeting = '^\s*(dobry den|ahoj|zdravim|dobry vecer|dobre rano)[\s.,!]*$'
+goodbye = '^\s*((diky|dekuji|dekuju|to je vse|nashledanou|na shledanou|mejte se)[\s.,!]*)+$'
+# Podstatné jméno platí jen jako celá zpráva nebo po slově žádosti: „Kolik člověk zaplatí“ je otázka.
+wants_human = '^\W*(?:chci |chtel\w* bych |dejte mi |potrebuji |potrebuju |prosim,? )?(?:clovek|cloveka|cloveku|operator\w*|pracovnik\w*|poradc\w*|poradkyn\w*)(?:[\s,]+prosim)?\W*$|\bziv(?:y|eho|ou|ym)\b(?! plot)|\bspojte mn?e\b|\bpredejte mn?e\b|\b(?:chci|chtel\w* bych|potrebuji|potrebuju) (?:si )?(?:mluvit|promluvit) s\b|\b(?:mluvit|promluvit|hovorit) s clovekem\b|^\W*s clovekem\b|\b(?:chci|chtel\w* bych|dejte mi|potrebuji|potrebuju) (?:\w+ )?(?:cloveka|operator\w*|pracovnik\w*|poradc\w*|poradkyn\w*)\b'
+# „Zrušit“ a „stop“ začínají i jiné věty („Zrušit smlouvu“), takže platí jen samy.
+wants_cancel = '^\W*(?:zrusit|zrus|zrusme|zruste|konec|stop)(?: to)?(?:[\s,]+prosim)?\W*$|^\s*(?:nechci pokracovat|uz nic|chci to zrusit)\b'
+unknown = '\b(nevim|netusim|nemam ho|nemam to|nemam po ruce|nepamatuji|nepamatuju|nezname)\b'
+promise = '\bgarantuj\w*|\bzarucuj\w*|\bslibuj\w*|(?<!zda )(?<!jestli )(?<!pokud )\bmate(?: \w+){0,2} narok\b'
+thousand_unit = '^(tis|k$)'
+money_in_text = ['(?<![\d.,])(?<![a-z]-)(?P<n>\d+,\d{1,2}(?=\s*(?:tisic|tis\b|k\b))|\d{1,3}(?:[  .]\d{3})+|\d+)\s*(?P<unit>tisic\w*|tis\b\.?|k\b|kc\b|korun\w*|,-)']
+money_bare = '(?<![\d.,])(?<![a-z]-)(?P<n>\d+,\d{1,2}(?=\s*(?:tisic|tis\b|k\b))|\d{1,3}(?:[  .]\d{3})+|\d+)\s*(?P<unit>tisic\w*|tis\b\.?|k\b)?'
+count_in_text = '(?<![\d.,-])(\d{1,3}(?:[  .]\d{3})+|\d{1,5})\s*(?:ks\b|kus\w*)'
+
+# Tried in order. d, m and y are the groups; {months} stands for every name in [months].
+[dates]
+patterns = [
+  '\b(?P<d>\d{1,2})\.\s*(?P<m>\d{1,2})\.\s*(?P<y>20\d{2})\b',
+  '\b(?P<d>\d{1,2})\.\s*(?P<m>{months})(?:\s+(?P<y>20\d{2}))?\b',
+  '\b(?P<d>\d{1,2})\.\s*(?P<m>\d{1,2})\.(?!\d)',
+]
+
+# Days back from today, tried in order.
+[[dates.relative]]
+pattern = '\bpredevcirem\b'
+days = 2
+
+[[dates.relative]]
+pattern = '\bvcera\b'
+days = 1
+
+[[dates.relative]]
+pattern = '\bdnes\b'
+days = 0
+
+# "5. března" as it should be, and "5. březen" as it is also written.
+[months]
+ledna = 1
+unora = 2
+brezna = 3
+dubna = 4
+kvetna = 5
+cervna = 6
+cervence = 7
+srpna = 8
+zari = 9
+rijna = 10
+listopadu = 11
+prosince = 12
+leden = 1
+unor = 2
+brezen = 3
+duben = 4
+kveten = 5
+cerven = 6
+cervenec = 7
+srpen = 8
+rijen = 10
+listopad = 11
+prosinec = 12
+
+[weekdays]
+pondeli = 0
+utery = 1
+streda = 2
+stredu = 2
+ctvrtek = 3
+patek = 4
+sobota = 5
+sobotu = 5
+nedele = 6
+nedeli = 6
+
+# What a voice says for signs it would misread (see spoken.py).
+[spoken]
+intro = "Toto je simulace a mluví umělý hlas."
+plus = "plus"
+at = "zavináč"
+dot = "tečka"
+hidden = "skrytý údaj"
+summary = "Shrnutí je na obrazovce. Zkontrolujte ho prosím. Je to takto správně?"
+type_it = "Tento údaj prosím napište, neříkejte ho nahlas."
+steps = "Jak to vyřídit."
+step = "Krok"
+
+# What counts as a personal detail in Czech (see sensitive.py). Patterns run on lowercase text without
+# diacritics. `after` holds a cue and then the detail, in the group `d`. `words` are details themselves.
+[sensitive]
+kept_back = "[soukromý údaj]"
+first_names = """
+Adam Aleš Alexandr Alois Antonín Bedřich Bohumil Bohuslav Břetislav Dalibor Daniel David Dominik Dušan Eduard
+Emil Erik Filip František Hynek Igor Ivan Ivo Jakub Jan Jaromír Jaroslav Jindřich Jiří Josef Kamil Karel
+Kryštof Ladislav Leoš Libor Lubomír Luboš Lukáš Marcel Marek Martin Matěj Matouš Michal Mikuláš Milan
+Miloslav Miloš Miroslav Oldřich Ondřej Otakar Patrik Pavel Petr Přemysl Radek Radim Radovan Richard Robert
+Roman Rostislav Rudolf Samuel Sebastian Stanislav Šimon Štěpán Tadeáš Tobiáš Tomáš Václav Viktor Vilém
+Vít Vladimír Vlastimil Vojtěch Zbyněk Zdeněk
+Adéla Alena Alžběta Amálie Andrea Aneta Anežka Anna Barbora Blanka Božena Dagmar Dana Daniela Denisa Dominika
+Eliška Ema Eva Gabriela Hana Helena Irena Iva Ivana Iveta Jana Jarmila Jaroslava Jitka Jiřina Johana Josefína
+Julie Kamila Karolína Kateřina Klára Kristýna Lenka Libuše Linda Lucie Ludmila Magdaléna Marcela Marie Markéta
+Marta Martina Michaela Milada Milena Miroslava Monika Natálie Nela Nikola Olga Pavla Petra Radka Renata
+Romana Rozálie Růžena Sabina Simona Sofie Soňa Stanislava Šárka Tereza Vendula Veronika Věra Viktorie Vlasta
+Zdeňka Zuzana
+Honza Jirka Ondra Pepa Pepík Tonda Franta Jarda Mirek Standa Venca Vašek Láďa Vojta Zdenda Jenda Fanda Lojza
+Míša Péťa Verča Katka Kačka Bára Terka Majda Zuzka Kája Mája Ivča Hanka Lucka Pája Jarka Danka Janička
+"""
+surnames = """
+Bartoš Beneš Beran Bláha Blažek Bureš Čermák Černý Doležal Dostál Dvořák Fiala Hájek Havlíček Holub Horák
+Hrubý Hruška Janda Jelínek Kadlec Kolář Konečný Kopecký Kovář Kozák Kratochvíl Krejčí Kříž Kučera Mach Malý
+Mareš Mašek Matoušek Moravec Musil Navrátil Němec Novák Novotný Pavlík Pokorný Polák Pospíšil Procházka Říha
+Růžička Sedláček Soukup Staněk Svoboda Sýkora Šimek Šťastný Štěpánek Ševčík Tichý Urban Vacek Valenta Vaněk
+Vávra Veselý Vítek Vlček Zeman
+"""
+name_stop = "a ale ani bydlim byl byla chce co dnes je jak jsem kde kdy koupil koupila mam ma mi na ne nebo od po pro protoze rekl rekla s se si tady tel telefon to u v ve volal volala volam vcera z za ze zdravim"
+public = """
+Apple Asus Acer Bose Bosch Canon Dell Galaxy Garmin Google Huawei Kindle Lenovo Mastercard Microsoft Nikon Nintendo
+Paperwhite Philips PlayStation Pixel Samsung Siemens Sony Visa Watch Xbox Xiaomi iPad iPhone MacBook Pay Band Buds
+Hradec Hradci Hradce Králové Karlovy Karlových Vary Varech Česká České Českých Budějovice Budějovicích Republika
+Republice Nový Nové Novém Město Městě Zéland Zélandu Spojené Spojených Státy Státech Velká Velké Británie Británii
+Černá Černé Hora Hoře Mladá Mladé Boleslav Boleslavi Mariánské Lázně Lázních Kutná Kutné Frýdek Místek Hong Kong
+Sri Lanka Lance Severní Jižní Sever Jih Vysoké Tatry Tatrách Krkonoše Šumava New York Costa Rica Kostarika
+Logitech Razer SteelSeries HyperX Corsair JBL Sennheiser Jabra Marshall Beats AirPods Nvidia GeForce Radeon
+Ryzen Intel AMD MSI Gigabyte OnePlus Oppo Realme Motorola Nokia Honor Redmi Poco Panasonic Toshiba Hisense TCL
+Braun Dyson Tefal Rowenta DeLonghi Krups Sencor Electrolux Whirlpool Beko Gorenje Miele Roborock Ecovacs iRobot
+Roomba GoPro DJI Fujifilm Olympus Leica Epson Kyocera Seagate Kingston SanDisk Synology Netgear Fitbit Suunto
+Amazfit Withings Oculus Wacom Kobo PocketBook Sonos Denon Yamaha Pioneer Elgato ThinkPad IdeaPad ZenBook
+VivoBook Inspiron Pavilion Surface Chromebook
+Chorvatsko Chorvatsku Chorvatska Itálie Itálii Řecko Řecku Řecka Španělsko Španělsku Španělska Egypt Egyptě
+Egypta Turecko Turecku Turecka Thajsko Thajsku Thajska Rakousko Rakousku Rakouska Německo Německu Německa
+Francie Francii Polsko Polsku Polska Slovensko Slovensku Slovenska Maďarsko Maďarsku Maďarska Bulharsko
+Bulharsku Bulharska Tunisko Tunisku Tuniska Maroko Maroku Maroka Kypr Kypru Malta Maltě Malty Portugalsko
+Portugalsku Portugalska Norsko Norsku Norska Švédsko Švédsku Švédska Finsko Finsku Finska Island Islandu Irsko
+Irsku Irska Skotsko Skotsku Skotska Anglie Anglii Švýcarsko Švýcarsku Švýcarska Slovinsko Slovinsku Slovinska
+Albánie Albánii Rumunsko Rumunsku Rumunska Ukrajina Ukrajině Ukrajiny Japonsko Japonsku Japonska Čína Číně
+Číny Indie Indii Vietnam Vietnamu Indonésie Indonésii Bali Maledivy Maledivách Mexiko Mexiku Kanada Kanadě
+Kanady Brazílie Brazílii Peru Chile Argentina Argentině Austrálie Austrálii Dominikánská Dominikánské Kanárské
+Kanárských Ostrovy Ostrovech Tenerife Mallorca Mallorce Mallorky Kréta Krétě Kréty Rhodos Korfu Zakynthos
+Santorini Hurghada Hurghadě Hurghady Dubaj Dubaji Zanzibar Zanzibaru Alpy Alpách Dolomity Dolomitech Split
+Splitu Dubrovník Dubrovníku Zadar Zadaru Makarska Makarské Poreč Poreči Rovinj Krk Krku Hvar Hvaru Londýn
+Londýně Londýna Paříž Paříži Paříže Řím Římě Říma Vídeň Vídni Vídně Berlín Berlíně Berlína Mnichov Mnichově
+Mnichova Drážďany Drážďanech Bratislava Bratislavě Bratislavy Budapešť Budapešti Varšava Varšavě Varšavy
+Krakov Krakově Benátky Benátkách Benátek Barcelona Barceloně Barcelony Madrid Madridu Lisabon Lisabonu
+Amsterdam Amsterdamu Brusel Bruselu Atény Aténách Athény Istanbul Istanbulu Bangkok Bangkoku Tokio Tokiu
+Peking Pekingu Sydney Machu Picchu Las Vegas Kuala Lumpur Tel Aviv Abú Abu Dhabí Dhabi Rio Janeiro Buenos
+Aires Káhira Káhiře Kapské Kapském Praha Praze Prahy Brno Brně Brna Ostrava Ostravě Ostravy Plzeň Plzni Plzně Olomouc
+Olomouci Liberec Liberci Pardubice Pardubicích Zlín Zlíně Jihlava Jihlavě
+"""
+
+[sensitive.labels]
+email = "e-mail"
+phone = "telefon"
+account = "účet"
+card = "karta"
+birth_number = "rodné číslo"
+id_document = "doklad"
+birth_date = "datum narození"
+reference = "číslo"
+plate = "značka vozidla"
+address = "adresa"
+location = "poloha"
+name = "jméno"
+secret = "heslo"
+income = "příjem"
+health = "zdravotní údaj"
+personal = "osobní údaj"
+
+[sensitive.names]
+# Pojistník and podepsaný are ordinary insurance words too ("Může pojistník změnit…"), so without a
+# colon they are weak cues and want a capital after them.
+strong = '\b(?:jmenuji se|jmenuju se|jmenuje se|(?:moje |me )?jmeno(?: a prijmeni)?(?: je| mam)?\s*:?|prijmeni(?: je)?\s*:?|jmeno klienta\s*:?|pojistnik\s*:|klient\s*:|zakaznik\s*:|podepsan\w*\s*:)\s+'
+# After these a brand or a place is no name: "koupila jsem Tefal fritézu". In the group `own` the
+# customers name themselves, so a brand or a place that ends the clause or comes before a verb is a name
+# there: "Jsem Braun.", "Volám za Marshall.", "Jsem Braun nabořil jsem…". A "jsem" after a past form
+# ("koupila jsem") is no such cue. In the group `acts` they sign or act for someone, so a word with a
+# capital is a name there and so is a name typed without one: "Pojistník Braun podepsal", "Jménem Braun",
+# "podepsán novák".
+weak = '\b(?:(?P<own>(?<!l )(?<!la )(?<!li )(?<!lo )(?<!ly )jsem|volam za)|(?P<acts>na jmeno|jmenem|pojistnik\w*|podepsan\w*)|jsem)\s+'
+# After a title, a relative, a neighbour or a sign-off it is one: "pan Braun", "manžel Milan", "soused
+# Braun". After a title (`title`) so is a name typed without a capital: "pan novák". The adjective
+# "sousední" is no cue: "sousední Polsko".
+person = '\b(?:(?P<title>pan|pana|panu|panem|pani|ing\.|mgr\.|mudr\.|judr\.|bc\.|dr\.|doc\.|prof\.)|manzel\w*|syn|syna|synovi|synem|dcer\w*|otec|otce|otci|otcem|matk\w*|bratr\w*|sestr\w*|kolega|kolegy|kolegyn\w*|soused(?:a|e|i|u|y|ovi|em|um|ech|ka|ky|ce|ku|kou|ko)?|s pozdravem,?|zdravi|lekar\w*|doktor\w*|sestricka)\s+'
+# A verb right after a name, on folded text: a past form with its "jsem" or a verb in the first person.
+then = '(?:[a-z]{2,}(?:il|al|el|yl|ul)[aoiy]? (?:jsem|jsme|bych)|volam|volame|pisu|piseme|hlasim|nahlasuji|potrebuji|potrebuju|chci|chtel\w*|zadam|reklamuji)\b'
+
+[sensitive.words]
+health = [
+  '\b(?:rakovin|nador|onkolog|leukemi|lymfom|melanom|chemoterap|ozarovan|cukrovk|diabet|inzulin|metformin|enalapril|amlodipin|warfarin|xarelto|ventolin|euthyrox|lexaurin|prozac|xanax|ritalin|ozempic|depres|uzkost|panick|schizofren|bipolar|psychiatr|psycholog|psychoterap|antidepres|sebevra[zd]|epilep|infarkt|mrtvic|arytmi|kardiostimul|astma|hiv\b|aids\b|hepatitid|zloutenk|tehotn|tehoten|potrat|neplodn|alkoholi|zavisl|drogov|demenc|alzheimer|parkinson|autis|adhd|skleroz|revmat|artrit|kovid|covid|diagnostik|diagnoz|dialyz|transplant|invalidn|invalidit|postizen|tbc\b|tuberkuloz|dna\b|genetick\w+ test|ortopedi|hypertenz|insulin|\w+ektomi|\w+itid(?!l))\w*',
+  '\bvysok\w+ (?:krevni )?(?:tlak\w*|cholesterol\w*)\b',
+  '\b(?:zlomen\w*(?: \w+)?|zlomil\w*(?: jsem| jsi| jsme| jste)? si|si zlomil\w*) (?:ruk|noh|zeb|kotnik|zapest|klicn|stehenn|prst|nos|celist|paz|boku?\b|pater|loket|lokt|rameno|ramene)\w*',
+  '\b(?:kvuli|se|po) zlomenin\w+(?: \w+)?',
+  '\b(?:po|pred|kvuli) operac\w+(?: \w+)?',
+  # A stay in hospital that happened or is one's own: "Manželka byla hospitalizována", "jsem
+  # hospitalizovaný". A question stays one: "pokud je člověk hospitalizován", "když jste
+  # hospitalizováni", and so does the noun: "Byla hospitalizace kryta?".
+  '(?<!kdyz )(?<!pokud )(?<!kdyby )(?<!jestli )(?<!jestlize )\b(?:byl[aoiy]?|jsem|jsi|jsme|jste)(?: \w+)? hospitalizovan\w*|\bhospitalizovali\b',
+  '\b(?:byl\w*|lezel\w*|lezim|lezi|jsem|je) (?:\w+ )?v nemocnici\b[^,.;!?\n]{0,30}',
+  # Back from one's own stay: "vrátil jsem se z pobytu v nemocnici", "pustili mě z nemocnice".
+  '\b(?:vratil\w*|propustil\w*|pustil\w*)(?: \w+){0,3} z (?:pobytu v nemocnici|nemocnice|hospitalizace)\b',
+  # A disease with the word that says which or how bad it is, so that no part of it stays readable:
+  # "chronické onemocnění ledvin", "roztroušená skleróza", "srdeční vada", "psychické problémy". Only a
+  # disease after "vážná" or "těžká": "vážná porucha motoru" and "těžké potíže" are no health detail.
+  '\b(?:chronick|akutn|tezk|vazn|zhoubn|nezhoubn|vrozen|revmat|roztrousen|autoimunit|degenerativn|dedicn)\w* (?:\w+ )?(?:onemocnen|nemoc|chorob|zanet|bolest|nador|cukrovk|skleroz|artrit|astm|ekzem|lupenk|insuficienc)\w*(?: (?:ledvin|jater|srdce|plic|stitn\w+ zlaz\w*|prostat\w*|prsu|kuze|kosti|mozku|krve|slinivk\w*|strev|zaludku|kloub\w*|pater\w*|zad))?',
+  '\b(?:onemocnen|selhan|zanet|nador|rakovin|transplantac|kamen|insuficienc|nedostatecnost)\w* (?:ledvin|jater|srdce|plic|stitn\w+ zlaz\w*|prostat\w*|prsu|kuze|kosti|mozku|krve|mocov\w+ \w+|slinivk\w*|tlust\w+ strev\w*|strev\w*|zaludku|kloub\w*|pater\w*|varlat|vajecnik\w*|delohy)\b',
+  '\b(?:ledvin|jatern|srdecn|plicn|stitn|mozkov|cevn|mocov|zaludecn|strevn|kloubn|pateren|kozn|psychick|dusevn|nervov|onkologick|zdravotn)\w* (?:onemocnen|nemoc|selhan|chorob|problem|potiz|vad|porouch|poruch|zanet|kamen|insuficienc|nedostatecnost|prihod|infarkt|omezen|postizen|komplikac)\w*',
+  # Pregnancy by its week: "ve 34. týdnu těhotenství", "těhotná ve 20. týdnu".
+  '\b(?:ve? )?\d{1,2}\.? ?(?:tydn\w*|tyden) (?:tehoten|gravidit)\w*',
+  '\b(?:tehotn\w*|tehotenstvi) (?:ve? )?\d{1,2}\.? ?(?:tydn\w*|tyden)\b',
+  # A cast, a brace, crutches or a wheelchair: "ruku v sádře", "chodím o berlích", "invalidní důchod".
+  '\b(?:ruk|ruce|noh|paz|zapest|kotnik|prst|loket|lokt|kolen|ramen|krk|pater|zad)\w* (?:v|do|na) (?:sadr|ortez|dlah)\w*',
+  '\b(?:mam|mel\w*|nosim|nosil\w*|nosi|dostal\w*) (?:\w+ )?(?:sadr[uy]|ortez\w*|dlah[uy]|krcni limec)\b',
+  '\b(?:chodim|chodi|chodil\w*|jsem|je|byl\w*) (?:\w+ )?(?:o berlich|na voziku|na invalidnim voziku)\b',
+  '\binvalidn\w* (?:duchod|penz|vozik|prukaz|dav)\w*|\bprukaz\w* ztp(?:/p)?\b|\bztp/p\b',
+  # Hearing and sight: "skoro hluchý", "nevidomá", "nosím naslouchátko", "je slepý".
+  '\b(?:(?:skoro|temer|uplne|castecne|prakticky|vazne|silne) )?(?:hluch|nedoslychav|nevidom|slabozrak|neslysic)\w*(?: na (?:jedno|obe|prave|leve) (?:ucho|usi|oko|oci))?',
+  '\b(?:naslouchadl|naslouchatk|sluchadl|kochlearn)\w*',
+  # A dead end or a blind spot stays readable: "to je slepá ulička", "je slepý úhel".
+  '\b(?:jsem|je|byl\w*|skoro|temer|uplne|castecne|prakticky) slep(?:y|a|e|ota)\b(?! (?:uh[el]\w*|ulick\w*|mist\w*|skvrn\w*|kolej\w*|bod\w*|map\w*|test\w*|ramen\w*|okn\w*))|\bslepot(?!isk)\w*|\bslepec\b|\bslepc\w*',
+  # Injuries and operations named by the part of the body: "otřes mozku", "natržený vaz v koleni",
+  # "výměna kyčelního kloubu", "operace kolene".
+  '\b(?:otres\w* mozku|vyhrezl\w* plotenk\w*|plotenk\w*|whiplash|komoce|slep\w+ strev\w*|apendix\w*)\b',
+  '\b(?:natrzen|pretrzen|nataten|poranen|pohmozden|vymknut|vykloubn)\w* (?:\w+ )?(?:vaz|vazy|vazu|sval|svalu|slach|achil|menisk|kolen|kotnik|ramen|zapest|pater|krk|hlav|ruk|noh|zad|hrudni|zebr|lokt|kycl|prst|oka|oci|mozk)\w*',
+  '\b(?:vyron|uraz)\w* (?:kotnik|kolen|zapest|ramen|ruk|noh|kycl|lokt|prst|hlav|pater|krk|zad|oka)\w*',
+  '\b(?:operac|operovan|vymen|nahrad)\w* (?:\w+ )?(?:kolen\w*|kycl\w*|kycel\w*|ramen\w*|pater\w*|srdce|ocni \w+|sedeho zakalu|kyly|kylu|slep\w+ strev\w*|zlucnik\w*|mandl\w*|prostat\w*|prsu|kloub\w*|menisk\w*|vazu|plotenk\w*|celist\w*)\b',
+]
+personal = [
+  '\b(?:homosexual|gay\b|lesb|bisexual|transgender|transsexual|muslim|katolik|katolick|evangelik|protestant|zid\b|zidovsk|pravoslavn|buddhist|budhist|hinduist|svedk\w+ jehov|svedek jehov|ateist|romsk|rom\b|romka|odborar|odborov\w+ organizac|trestn\w+ rejstrik|ve vezeni|z vezeni|exekuc|exekutor|insolvenc|oddluzen|bankrot|dluh|dluzim|nesplacen|azylant|uprchlik)\w*',
+  '\b(?:clen\w*|clenka) (?:strany|odbor\w*|ksc\w*)\b',
+  '\b\w+ho puvodu\b',
+  '\betnick\w* puvod\w*(?: (?:z|ze) \w+)?',
+  '\bbyl\w* (?:jsem )?(?:odsouzen\w*|trestan\w*|ve vykonu trestu)\b',
+  '\bvolil\w* (?:jsem )?\w+',
+  '\bjsem (?:veric\w*|ukrajin\w*|vietnam\w*|rus\w*|slovak\w*|polak\w*|arab\w*|cizin\w*)\b',
+  # A couple or a partnership that says whom one lives with: "gay pár", "registrované partnerství".
+  '\b(?:gay|lesbick\w*|homosexualn\w*|stejnopohlavn\w*) (?:par\w*|partner\w*|manzel\w*|svazk\w*|vztah\w*|rodic\w*|rodin\w*)\b|\bregistrovan\w* partnerstv\w*',
+  # Debts with the words that count them or say how old they are: "jednu starší exekuci", "jsem v insolvenci".
+  '\b(?:(?:jedn|dv|tri|ctyr|pet|nekolik|par|stars|star|nov|aktivn|probihajic|nesplacen|vysok|velk|mal)\w* ){1,2}(?:exekuc|insolvenc|dluh|oddluzen)\w*',
+  '\b(?:jsem|jsme|je|byl\w*) (?:\w+ )?v (?:exekuci|insolvenci|oddluzeni|osobnim bankrotu)\b',
+  # A post in a union: "předseda ZO odborů". A faith one practises: "praktikující katolička".
+  '\b(?:predsed\w*|mistopredsed\w*|funkcionar\w*|clen\w*|clenka|zastupc\w*)(?: zo| zakladni organizace| zavodniho vyboru)? (?:odboru|odborove\w*|odborar\w*)\b|\bzo odboru\b',
+  '\b(?:praktikujic\w*|hluboce veric\w*|veric\w*|pobozn\w*) (?:katolik|katolick|muslim|zid|krestan|evangelik|protestant|buddhist|hinduist|zidovsk)\w*',
+]
+
+# Separators that repeat are possessive (\s*+, ++) and inner runs are bounded, so that a long run of
+# spaces or letters after a cue is read once and not tried every way. A detail ends on a digit, a
+# letter or a unit, so a space after it stays outside the stand-in.
+[sensitive.after]
+birth_date = ['\b(?:narozen\w*|nar\.|datum narozeni|dat\. nar\.?|rok narozeni)\b[^\n]{0,15}?(?P<d>(?:[^\s,.][^,.\n]{0,24})?\b\d{4}\b|\d{1,2}\.\s*+\d{1,2}\.\s*+\d{2,4})']
+secret = [
+  '\b(?:heslo|heslem|hesla|pin|pinem|cvv|cvc|kod|kodu|kodem|sms|token)\b[^\n]{0,40}?(?P<d>\S{0,30}?\d(?:[\d -]{0,30}\d)?\S{0,30})',
+  '\b(?:heslo|hesla|prihlasovaci jmeno)\b(?: \w+){0,2}\s*+(?:je|bylo|znelo|:|=)\s*+(?P<d>\S{5,})',
+]
+# Up to four words between the cue and the plate: "SPZ mého auta je 1AB 2345". A plate never starts
+# with one of the little words between, holds a letter and a digit ("smlouvě 2026" is a year), and ends
+# where a word ends. Digits and a word ("12 ABC", "2019 auto") or a word of four letters and a number
+# ("JANA 12", "od roku 2019") are a plate only in capitals (the row with `caps`, which sensitive.py
+# checks on the text as it was written). The first part is held (possessive), so "roku 2019 stejnou"
+# never gives back letters to make a plate of "oku 2019".
+plate = [
+  # A VIN after its cue, of any length from 8 signs with a letter and a digit: people mistype the 17.
+  '\bvin\b(?:\s++[a-z]++){0,3}?\s*+[:=]?\s*+(?P<d>(?=[a-z0-9]{0,16}\d)(?=[a-z0-9]{0,16}[a-z])[a-z0-9]{8,17})\b',
+  '\b(?:spz|rz|registracni znack\w+|poznavaci znack\w+)\b(?:\s++[a-z]++){0,4}?\s*+[:=]?\s*+(?P<d>(?!(?:je|jsou|byla?|bylo|mam|mame|ma|na|od|do|po|pred|u|z|ze|to|moje|meho|vozidla|auta|rok|roku|roce|rokem|letos)\b)(?!\d{2,4}[ -]?[a-z]{2,5}\b|[a-z]{4}[ -]?\d)(?=[a-z0-9]{0,3}\d|[a-z0-9]{2,4}[ -]?[a-z0-9]{0,4}\d)(?=[a-z0-9]{0,3}[a-z]|[a-z0-9]{2,4}[ -]?[a-z0-9]{0,4}[a-z])[a-z0-9]{2,4}+[ -]?[a-z0-9]{2,5}\b)',
+  '\b(?:spz|rz|registracni znack\w+|poznavaci znack\w+)\b(?:\s++[a-z]++){0,4}?\s*+[:=]?\s*+(?P<d>(?P<caps>(?!(?:je|jsou|byla?|bylo|mam|mame|ma|na|od|do|po|pred|u|z|ze|to|moje|meho|vozidla|auta|rok|roku|roce|rokem|letos)\b)(?=\d{2,4}[ -]?[a-z]{2,5}\b|[a-z]{4}[ -]?\d)[a-z0-9]{2,4}+[ -]?[a-z0-9]{2,5}\b))',
+]
+# After "doklad", which is also a receipt, only a number of letters and digits mixed is a document. A
+# number ends on a letter or a digit, so the full stop after it stays outside the stand-in. A document
+# number starts a word and is no year or date alone, "Platnost pasu do 2030, číslo P1234567" hides
+# P1234567, but may run on after a slash: "88/AL/614207". Any number up to 40 signs after the cue is
+# taken, even after "ale" or a phone word ("Řidičák mám, ale číslo je EF123456"): a wrong label is
+# better than a document number sent on.
+id_document = [
+  '\b(?:op|obcansk\w+(?: prukaz\w*)?|obcank\w*|pas|pasu|pasem|ridicsk\w+(?: prukaz\w*)?|ridicak\w*|prukaz\w*)\b[^\n]{0,40}?(?<![a-z0-9./-])(?P<d>(?!\d{1,4}\b(?![/-]\w| ?[/-]? ?\d)|\d{1,2}[./] ?\d{1,2}[./] ?\d{2,4}\b)\S{0,20}?\d\S{0,20}?\d(?:\S{0,19}[a-z0-9])?)',
+  '\bdoklad\w*[^\n]{0,30}?(?P<d>\b(?=[a-z0-9]{0,11}\d)(?=[a-z0-9]{0,11}[a-z])[a-z0-9]{6,12}\b)',
+]
+# What follows "rodné číslo" is a birth number however it is written. The words between the cue and
+# the number never turn to another matter: a contrast ("ale"), a phone or an account, or another number
+# named ("číslo smlouvy", "smlouva je"). So "Rodné číslo vám nedám, ale smlouva je PA-…" leaves the
+# contract number to its own row. A birth number itself is caught by its shape wherever it stands.
+birth_number =['\b(?:rodne cislo|rodneho cisla|rodnym cislem|rc)\b(?:(?!\b(?:ale|avsak|vsak|ovsem|nybrz)\b|\b(?:telefon|mobil|ucet|uctu|uctem)\w*|\b(?:cislo|cisla|c\.) (?:smlouv|pojistk|polis|objednav|faktur)|\b(?:smlouva|pojistka|polisa|objednavka|faktura) (?:je|ma|c\.|cislo)\b)[^\n]){0,40}?(?P<d>\S{0,20}?\d\S{0,20}?\d(?:\S{0,19}[a-z0-9])?)']
+account = ['\b(?:ucet|uctu|ucte|uctem|iban)\b[^\n]{0,30}?(?P<d>\d[\d -]{4,40}\d)']
+# Two numbers with three decimals are a position after a word that gives one ("GPS 50.087, 14.421",
+# "stojím na 50.087, 14.421"), while without one they are prices with dotted thousands (12.500, 13.900).
+location = ['\b(?:gps|souradnic\w*|polo(?:ha|hy|ze|hu|hou)|pozic\w*|lokac\w*|stojim|stojime|jsem|jsme|nachazim se|nachazime se|uviz\w*)\b[^\n\d]{0,20}(?P<d>-?\d{1,2}\.\d{3,}°?\s*+[,;]?\s*+-?\d{1,3}\.\d{3,}°?)(?!\d|\.\d)']
+# A street is up to four words and its number, or a range of numbers, not followed by a unit: "doručení
+# do 3 dnů" or "pošlete mi 2 kusy" is no address. Each unit is a whole word in a form that follows a
+# count, so "Dlouhá 12 dnes", "Hlavní 5 hodně let", "Dlouhé 12 zasílám", "Dlouhé 12 měsíčně" and
+# "Dlouhé 12 pracovně" stay addresses. A singular ("balík", "zásilku", "hodinu") follows only a 1 and a
+# plural in -y or -e ("položky", "měsíce") only a 1 to 4, so "Dlouhá 12 balík" and "Šafaříkova 7
+# položky" are addresses while "2 balíky" and "3 položky" are counts. A comma glued to digits, a dot
+# before a date and a colon make it a number, and so do money, a month ("na Silvestra 31 prosince") and
+# a group of thousands that is no postcode ("zdarma od 1 500 Kč"). A word of one letter is a street's own
+# (U Lesa, K Mostu, V Olšinách), not "s infarktem". A pickup point, a day, a holiday or a region starts
+# no street ("na pobočku 12", "v pondělí 3"). A second street in the same sentence after a comma, "a",
+# "i" or "nebo" and a place word is hidden too (`d2`): "Bydlím na Dlouhé 12 a manžel na Krátké 3",
+# "Bydlím na Dlouhé 12, manžel na Krátké 3". A street whose number is followed by a count stays
+# readable ("Doručte na Hlavní 2 balíky"): it has the same shape as "Bydlím na Smíchově 10 let" or
+# "Doručte na Zásilkovnu 2 balíky", and districts and carriers are too many to list.
+address = [
+  '\b(?:bydlim|bydlime|bydliste|bytem|adres\w*|ulic\w*|ul\.|doruc\w*|dodan\w*|dodej\w*|dodat|posl\w*|posil\w*|bydli)\b(?:\s++(?:je|na|v|ve|do|ulici|adresu|adrese|to|mi|nam|vam|prosim)\b)*+\s*+[:=]?\s*+(?P<d>(?!(?:pobock\w*|vydejn\w*|box\w*|automat\w*|posta|postu|poste|postou|pondel\w*|uter\w*|stred\w*|ctvrt\w*|patek|patku|sobot\w*|nedel\w*|vanoc\w*|velikonoc\w*|silvestr\w*|morav\w*|cech\w*|slezsk\w*|adres\w*|ulic\w*)\b)(?:[ukvz]|[a-z][a-z-]+)(?: ++(?:[ukvz]|[a-z][a-z-]+)){0,3} ++\d{1,5}[a-z]?(?:/\d{1,5}[a-z]?)?(?: ?[-–] ?\d{1,5}[a-z]?)?\b(?!\. ?\d|[:,]\d|(?: ?[-–] ?\d+)?(?: ?(?:kc\b|korun(?:ach|am|ami)?\b|czk\b|eur(?:o|a|u|y|em|ech|um)?\b|tis(?:ic\w*)?\b|%|gb\b|tb\b|mb\b|kg\b|cm\b|mm\b|(?:ledn|unor|brezn|dubn|kvetn|cervn|cervenc|srpn|zari|rijn|listopad|prosin)\w*))| \d{3}\b(?! \d{2}\b)|(?: ?[-–] ?\d+)?(?: ?(?:dn(?:y|u|i|ech|um|em)\b|den\b|hod\b|hodin(?:ach|am|ami)?\b|min(?:ut\w*)?\b|sek(?:und\w*)?\b|tyd(?:en|ne|nu|ny|nech|num|nem)\b|mesic(?:u|i|ich|um)\b|rok(?:u|y|em|ech|um)?\b|roce\b|let\b|pracovn(?:i|ich|im|imi)\b|ks\b|kus(?:u|ech|um)\b|x\b|krat\b|balik(?:u|um)\b|balicich\b|baleni\w*|polozek\b|polozk(?:ach|am|ami)\b|zasilek\b|zasilk(?:ach|am|ami)\b)|(?<=(?<!1)[1-4]) ?(?:baliky|polozky|zasilky|kusy|hodiny|mesice|koruny)\b|(?<=(?<!\d)1) ?(?:balik(?:em)?|kus(?:em)?|mesic(?:em)?|hodin(?:a|u|ou)|polozk(?:a|u|ou)|polozce|zasilk(?:a|u|ou)|zasilce|korun(?:a|u|ou))\b))(?:,\s*+(?![a-z-]+ (?:na|v|ve|do)\b)[a-z-]+(?: [a-z-]+)?(?: \d+)?){0,2})(?:(?:,| ++(?:a|i|nebo)\b)(?: ++[a-z]++){0,3}? ++(?:na|v|ve|do|ulici|adrese|adresu) ++(?P<d2>(?!(?:pobock\w*|vydejn\w*|box\w*|automat\w*|posta|postu|poste|postou|pondel\w*|uter\w*|stred\w*|ctvrt\w*|patek|patku|sobot\w*|nedel\w*|vanoc\w*|velikonoc\w*|silvestr\w*|morav\w*|cech\w*|slezsk\w*|adres\w*|ulic\w*)\b)(?:[ukvz]|[a-z][a-z-]+)(?: ++(?:[ukvz]|[a-z][a-z-]+)){0,3} ++\d{1,5}[a-z]?(?:/\d{1,5}[a-z]?)?(?: ?[-–] ?\d{1,5}[a-z]?)?\b(?!\. ?\d|[:,]\d|(?: ?[-–] ?\d+)?(?: ?(?:kc\b|korun(?:ach|am|ami)?\b|czk\b|eur(?:o|a|u|y|em|ech|um)?\b|tis(?:ic\w*)?\b|%|gb\b|tb\b|mb\b|kg\b|cm\b|mm\b|(?:ledn|unor|brezn|dubn|kvetn|cervn|cervenc|srpn|zari|rijn|listopad|prosin)\w*))| \d{3}\b(?! \d{2}\b)|(?: ?[-–] ?\d+)?(?: ?(?:dn(?:y|u|i|ech|um|em)\b|den\b|hod\b|hodin(?:ach|am|ami)?\b|min(?:ut\w*)?\b|sek(?:und\w*)?\b|tyd(?:en|ne|nu|ny|nech|num|nem)\b|mesic(?:u|i|ich|um)\b|rok(?:u|y|em|ech|um)?\b|roce\b|let\b|pracovn(?:i|ich|im|imi)\b|ks\b|kus(?:u|ech|um)\b|x\b|krat\b|balik(?:u|um)\b|balicich\b|baleni\w*|polozek\b|polozk(?:ach|am|ami)\b|zasilek\b|zasilk(?:ach|am|ami)\b)|(?<=(?<!1)[1-4]) ?(?:baliky|polozky|zasilky|kusy|hodiny|mesice|koruny)\b|(?<=(?<!\d)1) ?(?:balik(?:em)?|kus(?:em)?|mesic(?:em)?|hodin(?:a|u|ou)|polozk(?:a|u|ou)|polozce|zasilk(?:a|u|ou)|zasilce|korun(?:a|u|ou))\b))))?',
+  '(?P<d>\b[a-z]{3,}(?:ova|ska|cka|ni|eho) ++\d{1,4}(?:/\d{1,4})?[a-z]?(?: ?[-–] ?\d{1,4}[a-z]?)?\b(?!\. ?\d|[:,]\d|(?: ?[-–] ?\d+)?(?: ?(?:kc\b|korun(?:ach|am|ami)?\b|czk\b|eur(?:o|a|u|y|em|ech|um)?\b|tis(?:ic\w*)?\b|%|gb\b|tb\b|mb\b|kg\b|cm\b|mm\b|(?:ledn|unor|brezn|dubn|kvetn|cervn|cervenc|srpn|zari|rijn|listopad|prosin)\w*))| \d{3}\b(?! \d{2}\b)|(?: ?[-–] ?\d+)?(?: ?(?:dn(?:y|u|i|ech|um|em)\b|den\b|hod\b|hodin(?:ach|am|ami)?\b|min(?:ut\w*)?\b|sek(?:und\w*)?\b|tyd(?:en|ne|nu|ny|nech|num|nem)\b|mesic(?:u|i|ich|um)\b|rok(?:u|y|em|ech|um)?\b|roce\b|let\b|pracovn(?:i|ich|im|imi)\b|ks\b|kus(?:u|ech|um)\b|x\b|krat\b|balik(?:u|um)\b|balicich\b|baleni\w*|polozek\b|polozk(?:ach|am|ami)\b|zasilek\b|zasilk(?:ach|am|ami)\b)|(?<=(?<!1)[1-4]) ?(?:baliky|polozky|zasilky|kusy|hodiny|mesice|koruny)\b|(?<=(?<!\d)1) ?(?:balik(?:em)?|kus(?:em)?|mesic(?:em)?|hodin(?:a|u|ou)|polozk(?:a|u|ou)|polozce|zasilk(?:a|u|ou)|zasilce|korun(?:a|u|ou))\b))(?:,\s*+(?![a-z-]+ (?:na|v|ve|do)\b)[a-z-]+(?: [a-z-]+)?(?: \d+)?){0,2})',
+]
+reference =['\b(?:cislo|cisla|cislem|c\.)\s++(?:moji |me |sve )?(?:smlouv\w*|pojistk\w*|objednavk\w*|faktur\w*|pojistne udalosti|skody|reklamac\w*|zakaznika|klienta|uctu|karty)\b(?:\s++(?:je|mam)\b)*+\s*+[:=]?\s*+(?P<d>(?=[a-z0-9/-]{0,30}\d)[a-z0-9][a-z0-9/-]{3,40})']
+income = ['\b(?:plat|platu|platem|mzd\w+|vydelavam|vydelek|prijem|prijmy|prijmu|prijmem|duchod\w*|penz(?:e|i|im|emi|ich)|pobiram|ciste|cisteho|cistych|hrube|hrubeho|hrubych)\b[^\d]{0,20}(?P<d>(?!(?:19|20)\d\d(?![\d .]*\d)(?! ?(?:kc|korun|czk|eur|tis)))\d(?:[\d .]{0,12}\d)?(?:,\d{1,2}|,-)?(?: ?(?:tisic\w*|tis\b\.?))?(?: ?(?:kc|korun\w*|czk|eur\w*)\b)?)']
+health = [
+  # "Beru"/"bere" is also "accept": "zubař, co bere nové pacienty", "bere kartu" hide nothing.
+  '\b(?:diagnostikovali mi|zjistili mi|mam diagnozu|trpim|trpi|lecim se(?: s| na)?|leci se(?: s| na)?|(?:beru|bere)(?![^,.;!?\n]{0,25}\b(?:pacient|klient|registrac|vzp\b|pojistenc|pojistovn|kart|platb|hotovost|objednav))|uzivam|uziva|dostava|predepsan\w*|prodelal\w*|mam leky na|operovali mi|operovali me|zlomil\w*(?: jsem)? si|mam alergii na|alergick\w+ na)\s+(?P<d>[^,.;!?\n]{3,40})',
+]
+
+[number_words]
+jeden = 1
+jedna = 1
+jedno = 1
+dva = 2
+dve = 2
+tri = 3
+ctyri = 4
+pet = 5
+sest = 6
+sedm = 7
+osm = 8
+devet = 9
+deset = 10
+dvacet = 20
+tricet = 30
+padesat = 50
+sto = 100
+ste = 100
+set = 100
+tisic = 1000

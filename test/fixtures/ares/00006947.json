@@ -1,0 +1,17 @@
+{
+  "ico": "00006947",
+  "obchodniJmeno": "Ministerstvo financí",
+  "sidlo": {
+    "textovaAdresa": "Letenská 525/15, Malá Strana, 11800 Praha 1"
+  },
+  "pravniForma": "325",
+  "dic": "CZ00006947",
+  "financniUrad": "001",
+  "seznamRegistraci": {
+    "stavZdrojeVr": "NEEXISTUJICI",
+    "stavZdrojeRes": "AKTIVNI",
+    "stavZdrojeRos": "AKTIVNI",
+    "stavZdrojeDph": "AKTIVNI"
+  },
+  "primarniZdroj": "ros"
+}

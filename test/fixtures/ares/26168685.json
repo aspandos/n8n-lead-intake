@@ -1,0 +1,18 @@
+{
+  "ico": "26168685",
+  "obchodniJmeno": "Seznam.cz, a.s.",
+  "sidlo": {
+    "textovaAdresa": "Radlická 3294/10, Smíchov, 15000 Praha 5"
+  },
+  "pravniForma": "121",
+  "datumVzniku": "2000-04-05",
+  "dic": "CZ26168685",
+  "financniUrad": "013",
+  "seznamRegistraci": {
+    "stavZdrojeVr": "AKTIVNI",
+    "stavZdrojeRes": "AKTIVNI",
+    "stavZdrojeRos": "AKTIVNI",
+    "stavZdrojeDph": "AKTIVNI"
+  },
+  "primarniZdroj": "ros"
+}

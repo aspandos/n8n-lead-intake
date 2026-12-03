@@ -1,0 +1,10 @@
+node_modules/
+.n8n/
+.env
+*.log
+test/out/
+# The local OpenTimestamps venv (server/README.md, decision receipts) and Python's bytecode from the seal tests.
+.venv-ots/
+__pycache__/
+# Notes that stay on this PC and never ship: DESIGN-CASES.md and the lines taken out of the docs before a publish.
+local/

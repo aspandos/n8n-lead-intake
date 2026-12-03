@@ -1,0 +1,21 @@
+{
+  "name": "n8n-lead-intake",
+  "private": true,
+  "type": "module",
+  "description": "Lead intake automation in n8n: form, ARES company check, AI triage, sheet, e-mails and a morning report.",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build": "node scripts/build.js",
+    "validate": "node scripts/validate.js",
+    "load": "node scripts/load.js",
+    "load:test": "node scripts/build.js --test && node scripts/load.js --test",
+    "test": "node test/run-unit.js",
+    "e2e": "node test/e2e.js",
+    "shield": "node scripts/shield.js",
+    "sync-shield": "node scripts/sync-shield.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "n8n": "2.45.7"
+  }
+}

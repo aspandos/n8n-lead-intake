@@ -1,0 +1,18 @@
+{
+  "ico": "26493993",
+  "obchodniJmeno": "Allwyn Česko a.s.",
+  "sidlo": {
+    "textovaAdresa": "Evropská 866/69, Vokovice, 16000 Praha 6"
+  },
+  "pravniForma": "121",
+  "datumVzniku": "2001-11-28",
+  "dicSkDph": "CZ699003312",
+  "financniUrad": "013",
+  "seznamRegistraci": {
+    "stavZdrojeVr": "AKTIVNI",
+    "stavZdrojeRes": "AKTIVNI",
+    "stavZdrojeRos": "AKTIVNI",
+    "stavZdrojeDph": "NEEXISTUJICI"
+  },
+  "primarniZdroj": "ros"
+}

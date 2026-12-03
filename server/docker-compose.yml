@@ -1,0 +1,48 @@
+# The public demo server: n8n and its task runner (n8n 2.x runs Code nodes in the separate n8nio/runners image).
+# n8n is published on the host's 127.0.0.1 only. nginx on the host is the one thing the internet reaches, and it
+# passes on just the form (nginx/demo.conf). Settings: n8n.env (no secrets) and .env, which remote-deploy.sh writes
+# on the server (the version, the host name and the generated secrets; it never leaves the server).
+name: demo
+
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:?}
+    restart: unless-stopped
+    env_file: [n8n.env]
+    environment:
+      N8N_HOST: ${DEMO_HOST:?}
+      N8N_WEBHOOK_URL: https://${DEMO_HOST}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?}
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?}
+    ports:
+      - "127.0.0.1:5678:5678"
+    # The server's network loses DNS answers in bursts (5 Nov 2026: up to 17 of 60 single queries to any resolver
+    # went unanswered, and 4 of 40 lookups in this container failed with EAI_AGAIN). The image's resolver (musl) gives
+    # up after 5 s by default, so ARES, Claude or a Google Sheets copy failed with it. Here it asks again every 2 s for
+    # up to 10 s, and a late answer to an earlier try still counts. edns0 is the host's own option, kept.
+    dns_opt: ["timeout:10", "attempts:5", "edns0"]
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/demo/workflows:ro
+      - ./credentials:/demo/credentials:ro
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  runners:
+    image: n8nio/runners:${N8N_VERSION:?}
+    restart: unless-stopped
+    environment:
+      N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?}
+    depends_on: [n8n]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  n8n_data:

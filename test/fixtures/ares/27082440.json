@@ -1,0 +1,18 @@
+{
+  "ico": "27082440",
+  "obchodniJmeno": "Alza.cz a.s.",
+  "sidlo": {
+    "textovaAdresa": "Jankovcova 1522/53, Holešovice, 17000 Praha 7"
+  },
+  "pravniForma": "121",
+  "datumVzniku": "2003-08-26",
+  "dic": "CZ27082440",
+  "financniUrad": "013",
+  "seznamRegistraci": {
+    "stavZdrojeVr": "AKTIVNI",
+    "stavZdrojeRes": "AKTIVNI",
+    "stavZdrojeRos": "AKTIVNI",
+    "stavZdrojeDph": "AKTIVNI"
+  },
+  "primarniZdroj": "ros"
+}

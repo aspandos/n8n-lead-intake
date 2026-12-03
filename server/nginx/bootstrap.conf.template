@@ -1,0 +1,10 @@
+# Used only while a name has no certificate yet: answers Let's Encrypt's HTTP check for ${CERT_HOSTS}, nothing else.
+# remote-deploy.sh enables it as its own site (demo-acme) next to the live demo site, so the demo stays up while
+# certbot runs, and removes it right after.
+server {
+  listen 80;
+  listen [::]:80;
+  server_name ${CERT_HOSTS};
+  location /.well-known/acme-challenge/ { root /var/www/certbot; }
+  location / { return 404; }
+}

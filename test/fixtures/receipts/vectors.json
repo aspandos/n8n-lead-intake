@@ -1,0 +1,593 @@
+{
+  "about": "DESIGN-RECEIPTS.md section 4.9: the byte-exact receipts contract. Regenerate with node test/fixtures/receipts/make-vectors.js.",
+  "P": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+  "W": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449",
+  "W2": "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3",
+  "zero_root": "0000000000000000000000000000000000000000000000000000000000000000",
+  "days": [
+    {
+      "date": "2026-11-04",
+      "prev_root": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": [
+        {
+          "id": 41,
+          "createdAt": "2026-11-04T09:12:03.512Z",
+          "updatedAt": "2026-11-04T09:12:03.512Z",
+          "v": 1,
+          "path": "claude",
+          "reason": "",
+          "model": "claude-haiku-5-5",
+          "fallback": false,
+          "category": "poptavka",
+          "priority": "stredni",
+          "checks": "",
+          "ares_found": true,
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "id": 42,
+          "createdAt": "2026-11-04T17:40:55.007Z",
+          "updatedAt": "2026-11-04T17:40:55.007Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "daily_cap",
+          "model": "",
+          "fallback": false,
+          "category": "spam",
+          "priority": "nizka",
+          "checks": "ico_missing",
+          "ares_found": false,
+          "prompt": "",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        }
+      ],
+      "invalid_ids": [],
+      "previous_day_rows": 0,
+      "receipts": [
+        {
+          "ares_found": true,
+          "category": "poptavka",
+          "checks": [],
+          "fallback": false,
+          "model": "claude-haiku-5-5",
+          "n": 41,
+          "path": "claude",
+          "priority": "stredni",
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "reason": "",
+          "t": "2026-11-04T09:12:03.512Z",
+          "v": 1,
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "ares_found": false,
+          "category": "spam",
+          "checks": [
+            "ico_missing"
+          ],
+          "fallback": false,
+          "model": "",
+          "n": 42,
+          "path": "rules",
+          "priority": "nizka",
+          "prompt": "",
+          "reason": "daily_cap",
+          "t": "2026-11-04T17:40:55.007Z",
+          "v": 1,
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        }
+      ],
+      "canonical": [
+        "{\"ares_found\":true,\"category\":\"poptavka\",\"checks\":[],\"fallback\":false,\"model\":\"claude-haiku-5-5\",\"n\":41,\"path\":\"claude\",\"priority\":\"stredni\",\"prompt\":\"e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f\",\"reason\":\"\",\"t\":\"2026-11-04T09:12:03.512Z\",\"v\":1,\"workflow\":\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\"}",
+        "{\"ares_found\":false,\"category\":\"spam\",\"checks\":[\"ico_missing\"],\"fallback\":false,\"model\":\"\",\"n\":42,\"path\":\"rules\",\"priority\":\"nizka\",\"prompt\":\"\",\"reason\":\"daily_cap\",\"t\":\"2026-11-04T17:40:55.007Z\",\"v\":1,\"workflow\":\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\"}"
+      ],
+      "entry_hashes": [
+        "d3af00bf136cf14609457e65a3a94d6bb339865cab049b184a2e77e3c654f9c3",
+        "57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9"
+      ],
+      "header": {
+        "count": 2,
+        "date": "2026-11-04",
+        "head": "57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9",
+        "invalid": 0,
+        "paths": {
+          "claude": 1,
+          "rules": 1
+        },
+        "prev_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "v": 1,
+        "versions": {
+          "prompt": [
+            "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f"
+          ],
+          "workflow": [
+            "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+          ]
+        }
+      },
+      "root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+      "day": {
+        "count": 2,
+        "date": "2026-11-04",
+        "head": "57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9",
+        "invalid": 0,
+        "paths": {
+          "claude": 1,
+          "rules": 1
+        },
+        "prev_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "v": 1,
+        "versions": {
+          "prompt": [
+            "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f"
+          ],
+          "workflow": [
+            "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+          ]
+        }
+      },
+      "day_file": "{\"count\":2,\"date\":\"2026-11-04\",\"head\":\"57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9\",\"invalid\":0,\"paths\":{\"claude\":1,\"rules\":1},\"prev_root\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"root\":\"053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60\",\"v\":1,\"versions\":{\"prompt\":[\"e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f\"],\"workflow\":[\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\"]}}\n",
+      "receipts_file": {
+        "v": 1,
+        "date": "2026-11-04",
+        "prev_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "start_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "dropped": 0,
+        "receipts": [
+          {
+            "receipt": {
+              "ares_found": true,
+              "category": "poptavka",
+              "checks": [],
+              "fallback": false,
+              "model": "claude-haiku-5-5",
+              "n": 41,
+              "path": "claude",
+              "priority": "stredni",
+              "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+              "reason": "",
+              "t": "2026-11-04T09:12:03.512Z",
+              "v": 1,
+              "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+            },
+            "entry_hash": "d3af00bf136cf14609457e65a3a94d6bb339865cab049b184a2e77e3c654f9c3"
+          },
+          {
+            "receipt": {
+              "ares_found": false,
+              "category": "spam",
+              "checks": [
+                "ico_missing"
+              ],
+              "fallback": false,
+              "model": "",
+              "n": 42,
+              "path": "rules",
+              "priority": "nizka",
+              "prompt": "",
+              "reason": "daily_cap",
+              "t": "2026-11-04T17:40:55.007Z",
+              "v": 1,
+              "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+            },
+            "entry_hash": "57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "prev_root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+      "rows": [],
+      "invalid_ids": [],
+      "previous_day_rows": 0,
+      "receipts": [],
+      "canonical": [],
+      "entry_hashes": [],
+      "header": {
+        "count": 0,
+        "date": "2026-11-05",
+        "head": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "invalid": 0,
+        "paths": {
+          "claude": 0,
+          "rules": 0
+        },
+        "prev_root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "v": 1,
+        "versions": {
+          "prompt": [],
+          "workflow": []
+        }
+      },
+      "root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+      "day": {
+        "count": 0,
+        "date": "2026-11-05",
+        "head": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "invalid": 0,
+        "paths": {
+          "claude": 0,
+          "rules": 0
+        },
+        "prev_root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+        "v": 1,
+        "versions": {
+          "prompt": [],
+          "workflow": []
+        }
+      },
+      "day_file": "{\"count\":0,\"date\":\"2026-11-05\",\"head\":\"053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60\",\"invalid\":0,\"paths\":{\"claude\":0,\"rules\":0},\"prev_root\":\"053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60\",\"root\":\"3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9\",\"v\":1,\"versions\":{\"prompt\":[],\"workflow\":[]}}\n",
+      "receipts_file": {
+        "v": 1,
+        "date": "2026-11-05",
+        "prev_root": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "start_hash": "053f4dd193149d53cd8fd1d33449afe2788df65f9a0377bd3b6ee01b6b971c60",
+        "dropped": 0,
+        "receipts": []
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "prev_root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+      "rows": [
+        {
+          "id": 47,
+          "createdAt": "2026-11-06T14:00:00.000Z",
+          "updatedAt": "2026-11-06T14:00:00.000Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "ai_off",
+          "model": "",
+          "fallback": false,
+          "category": "neznama",
+          "priority": "nizka",
+          "checks": "",
+          "ares_found": false,
+          "prompt": "",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "id": 45,
+          "createdAt": "2026-11-06T12:30:15.250Z",
+          "updatedAt": "2026-11-06T12:30:15.250Z",
+          "v": 1,
+          "path": "claude",
+          "reason": "",
+          "model": "claude-opus-5-5",
+          "fallback": true,
+          "category": "dotaz",
+          "priority": "nizka",
+          "checks": "",
+          "ares_found": true,
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "workflow": "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3"
+        },
+        {
+          "id": 40,
+          "createdAt": "2026-11-05T23:59:59.999Z",
+          "updatedAt": "2026-11-05T23:59:59.999Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "ai_off",
+          "model": "",
+          "fallback": false,
+          "category": "dotaz",
+          "priority": "nizka",
+          "checks": "",
+          "ares_found": false,
+          "prompt": "",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "id": 43,
+          "createdAt": "2026-11-06T08:00:00.000Z",
+          "updatedAt": "2026-11-06T08:00:00.000Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "http_529",
+          "model": "",
+          "fallback": false,
+          "category": "reklamace",
+          "priority": "vysoka",
+          "checks": "ico_invalid,message_truncated",
+          "ares_found": false,
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "id": 46,
+          "createdAt": "2026-11-06T13:00:00.000Z",
+          "updatedAt": "2026-11-06T13:00:00.000Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "",
+          "model": "",
+          "fallback": false,
+          "category": "dotaz",
+          "priority": "nizka",
+          "checks": "",
+          "ares_found": false,
+          "prompt": "",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "id": 44,
+          "createdAt": "2026-11-06T12:30:15.250Z",
+          "updatedAt": "2026-11-06T12:30:15.250Z",
+          "v": 1,
+          "path": "rules",
+          "reason": "ai_off",
+          "model": "",
+          "fallback": false,
+          "category": "dotaz",
+          "priority": "stredni",
+          "checks": "name_missing",
+          "ares_found": false,
+          "prompt": "",
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        }
+      ],
+      "invalid_ids": [
+        46,
+        47
+      ],
+      "previous_day_rows": 1,
+      "receipts": [
+        {
+          "ares_found": false,
+          "category": "reklamace",
+          "checks": [
+            "ico_invalid",
+            "message_truncated"
+          ],
+          "fallback": false,
+          "model": "",
+          "n": 43,
+          "path": "rules",
+          "priority": "vysoka",
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "reason": "http_529",
+          "t": "2026-11-06T08:00:00.000Z",
+          "v": 1,
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "ares_found": false,
+          "category": "dotaz",
+          "checks": [
+            "name_missing"
+          ],
+          "fallback": false,
+          "model": "",
+          "n": 44,
+          "path": "rules",
+          "priority": "stredni",
+          "prompt": "",
+          "reason": "ai_off",
+          "t": "2026-11-06T12:30:15.250Z",
+          "v": 1,
+          "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+        },
+        {
+          "ares_found": true,
+          "category": "dotaz",
+          "checks": [],
+          "fallback": true,
+          "model": "claude-opus-5-5",
+          "n": 45,
+          "path": "claude",
+          "priority": "nizka",
+          "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+          "reason": "",
+          "t": "2026-11-06T12:30:15.250Z",
+          "v": 1,
+          "workflow": "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3"
+        }
+      ],
+      "canonical": [
+        "{\"ares_found\":false,\"category\":\"reklamace\",\"checks\":[\"ico_invalid\",\"message_truncated\"],\"fallback\":false,\"model\":\"\",\"n\":43,\"path\":\"rules\",\"priority\":\"vysoka\",\"prompt\":\"e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f\",\"reason\":\"http_529\",\"t\":\"2026-11-06T08:00:00.000Z\",\"v\":1,\"workflow\":\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\"}",
+        "{\"ares_found\":false,\"category\":\"dotaz\",\"checks\":[\"name_missing\"],\"fallback\":false,\"model\":\"\",\"n\":44,\"path\":\"rules\",\"priority\":\"stredni\",\"prompt\":\"\",\"reason\":\"ai_off\",\"t\":\"2026-11-06T12:30:15.250Z\",\"v\":1,\"workflow\":\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\"}",
+        "{\"ares_found\":true,\"category\":\"dotaz\",\"checks\":[],\"fallback\":true,\"model\":\"claude-opus-5-5\",\"n\":45,\"path\":\"claude\",\"priority\":\"nizka\",\"prompt\":\"e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f\",\"reason\":\"\",\"t\":\"2026-11-06T12:30:15.250Z\",\"v\":1,\"workflow\":\"3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3\"}"
+      ],
+      "entry_hashes": [
+        "100523e2d48b5329ebef467a6ad5873e0118caac50158d11644ec17441226a3c",
+        "9a2c2660c9f22e1edf00c4fab0b32b52801965ead271ef815c260b167c9e045d",
+        "d41bacb78816fdcbdc273f33578c6f6e4be489aa0f8b592b817df9ca38837364"
+      ],
+      "header": {
+        "count": 3,
+        "date": "2026-11-06",
+        "head": "d41bacb78816fdcbdc273f33578c6f6e4be489aa0f8b592b817df9ca38837364",
+        "invalid": 2,
+        "paths": {
+          "claude": 1,
+          "rules": 2
+        },
+        "prev_root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+        "v": 1,
+        "versions": {
+          "prompt": [
+            "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f"
+          ],
+          "workflow": [
+            "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449",
+            "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3"
+          ]
+        }
+      },
+      "root": "ac5921ffe1612a23431d78bee6a8b4f53fb95840f26c9ede1f0834bee69ecdd0",
+      "day": {
+        "count": 3,
+        "date": "2026-11-06",
+        "head": "d41bacb78816fdcbdc273f33578c6f6e4be489aa0f8b592b817df9ca38837364",
+        "invalid": 2,
+        "paths": {
+          "claude": 1,
+          "rules": 2
+        },
+        "prev_root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+        "root": "ac5921ffe1612a23431d78bee6a8b4f53fb95840f26c9ede1f0834bee69ecdd0",
+        "v": 1,
+        "versions": {
+          "prompt": [
+            "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f"
+          ],
+          "workflow": [
+            "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449",
+            "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3"
+          ]
+        }
+      },
+      "day_file": "{\"count\":3,\"date\":\"2026-11-06\",\"head\":\"d41bacb78816fdcbdc273f33578c6f6e4be489aa0f8b592b817df9ca38837364\",\"invalid\":2,\"paths\":{\"claude\":1,\"rules\":2},\"prev_root\":\"3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9\",\"root\":\"ac5921ffe1612a23431d78bee6a8b4f53fb95840f26c9ede1f0834bee69ecdd0\",\"v\":1,\"versions\":{\"prompt\":[\"e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f\"],\"workflow\":[\"151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449\",\"3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3\"]}}\n",
+      "receipts_file": {
+        "v": 1,
+        "date": "2026-11-06",
+        "prev_root": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+        "start_hash": "3ddc2d77ff7fec96ee7d8b6c03e931efbb61c1536a264102046934aa84d76fb9",
+        "dropped": 0,
+        "receipts": [
+          {
+            "receipt": {
+              "ares_found": false,
+              "category": "reklamace",
+              "checks": [
+                "ico_invalid",
+                "message_truncated"
+              ],
+              "fallback": false,
+              "model": "",
+              "n": 43,
+              "path": "rules",
+              "priority": "vysoka",
+              "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+              "reason": "http_529",
+              "t": "2026-11-06T08:00:00.000Z",
+              "v": 1,
+              "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+            },
+            "entry_hash": "100523e2d48b5329ebef467a6ad5873e0118caac50158d11644ec17441226a3c"
+          },
+          {
+            "receipt": {
+              "ares_found": false,
+              "category": "dotaz",
+              "checks": [
+                "name_missing"
+              ],
+              "fallback": false,
+              "model": "",
+              "n": 44,
+              "path": "rules",
+              "priority": "stredni",
+              "prompt": "",
+              "reason": "ai_off",
+              "t": "2026-11-06T12:30:15.250Z",
+              "v": 1,
+              "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+            },
+            "entry_hash": "9a2c2660c9f22e1edf00c4fab0b32b52801965ead271ef815c260b167c9e045d"
+          },
+          {
+            "receipt": {
+              "ares_found": true,
+              "category": "dotaz",
+              "checks": [],
+              "fallback": true,
+              "model": "claude-opus-5-5",
+              "n": 45,
+              "path": "claude",
+              "priority": "nizka",
+              "prompt": "e196fe22e61cfa32d8c38749e0ce348108bb4cae29e2c36cdcce7e77faa9eb5f",
+              "reason": "",
+              "t": "2026-11-06T12:30:15.250Z",
+              "v": 1,
+              "workflow": "3560c514460e2b84d6e88c468dbf39bbf176d18c68addec2b5e9bdc4d8abe3c3"
+            },
+            "entry_hash": "d41bacb78816fdcbdc273f33578c6f6e4be489aa0f8b592b817df9ca38837364"
+          }
+        ]
+      }
+    }
+  ],
+  "trim": [
+    {
+      "date": "2026-11-04",
+      "now": "2026-11-11T09:12:03.512Z",
+      "dropped": 0,
+      "start_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kept": [
+        41,
+        42
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "now": "2026-11-11T09:12:03.513Z",
+      "dropped": 1,
+      "start_hash": "d3af00bf136cf14609457e65a3a94d6bb339865cab049b184a2e77e3c654f9c3",
+      "kept": [
+        42
+      ],
+      "receipts_file": {
+        "v": 1,
+        "date": "2026-11-04",
+        "prev_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "start_hash": "d3af00bf136cf14609457e65a3a94d6bb339865cab049b184a2e77e3c654f9c3",
+        "dropped": 1,
+        "receipts": [
+          {
+            "receipt": {
+              "ares_found": false,
+              "category": "spam",
+              "checks": [
+                "ico_missing"
+              ],
+              "fallback": false,
+              "model": "",
+              "n": 42,
+              "path": "rules",
+              "priority": "nizka",
+              "prompt": "",
+              "reason": "daily_cap",
+              "t": "2026-11-04T17:40:55.007Z",
+              "v": 1,
+              "workflow": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449"
+            },
+            "entry_hash": "57f39543d192921edf6f5bc26e81522f3cd3157ec86dc9ffaaea629dfb3cfba9"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "now": "2026-11-11T17:40:55.008Z",
+      "deleted": true
+    }
+  ],
+  "tamper": {
+    "date": "2026-11-04",
+    "n": 41,
+    "field": "priority",
+    "value": "vysoka",
+    "entry_hashes": [
+      "3cc8bddf53dd74ce8fcf4112a0233744cd3fe535f0a547f934d07478373a389b",
+      "0693f8c9b2181572d76a147ab65ead114ae79fbf7fc5e2c8a38942c3922e48bf"
+    ],
+    "root": "9a7ee795bd8c8038626ac603796d78e487c85c2c81fabef5b24cbe0061d769de",
+    "next_root": "367b73da35493a6a5b7f0dd1915e6c2c6cd0656f6071dd1292989264c123eded"
+  },
+  "reject": [
+    "č",
+    "\"",
+    "\\",
+    "\n",
+    1.5,
+    -1,
+    9007199254740992,
+    null
+  ]
+}

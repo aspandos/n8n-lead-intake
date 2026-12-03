@@ -1,0 +1,6 @@
+# OpenTimestamps client for demo-seal (server/overeni/demo-seal.py). Pinned with hashes in requirements-ots.txt:
+#   uv pip compile server/overeni/requirements-ots.in --generate-hashes --python-version 3.12 \
+#     --python-platform x86_64-manylinux_2_28 --exclude-newer 2026-10-21 --no-emit-package gitpython \
+#     --no-emit-package gitdb --no-emit-package smmap -o server/overeni/requirements-ots.txt
+# GitPython (and gitdb, smmap) are left out: the client imports git only for git-extract, inside try/except.
+opentimestamps-client==0.7.2

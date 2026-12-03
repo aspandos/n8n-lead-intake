@@ -1,0 +1,1088 @@
+{
+  "about": "Sixth blind set for scripts/shield-probe.js --set blind6, written on 11 Nov 2026 by Gemma 4 12B (QAT Q4_0, llama.cpp on the owner's PC), a model that saw neither the filter, its rules nor the other sets, through ../insurer-assistant-demo/scripts/local/filter_samples.py --leads. Every detail is made up; e-mails use example.com/.net/.org only. Code kept only details that stand in their message as typed. `details` and `keep` were not checked by the owner; category and priority are the model's guess and were not checked either. The rules of 9 Nov 2026 were final before this set was read, so its first probe run is their blind measure: a rule changed after it is no longer measured blind on this set.",
+  "messages": [
+    {
+      "id": "g601",
+      "ico": "",
+      "message": "Dobrý den, tady Marek Novák, píšu vám protože mi přišel ten váš obřinec a úplně se rozbil při dopravě, což je fakt největší zklamání, protože jsem ho chtěl jako dar na svatbu pro své děti, můj obchodní účet je 2200001234567890 a chtěl bych vědět, jestli mi vyšlete nový nebo mi vrátíte peníze, protože už se mi to nehodí, můj telefon je 777123456 a fakt bych chtěl rychlou odpověď!",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Marek Novák"
+        },
+        {
+          "kind": "account",
+          "value": "2200001234567890"
+        },
+        {
+          "kind": "phone",
+          "value": "777123456"
+        }
+      ],
+      "keep": [
+        "obřinec"
+      ]
+    },
+    {
+      "id": "g602",
+      "ico": "",
+      "message": "Ahoj, jmenuji se Jana Kučerová, narozená 12.5.1984, a chtěla bych se zeptat na cenu těch vašich zrcádek na míru, protože přeměňuju byt v ulici Sokolské 15 v Brně, a chtěla bych vědět, jestli mi to dokážete vyzkusovat, nebo jestli musím poslat nějaký výkaz o svém příjmu, který je přesně 45000 Kč měsíčně, díky!",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Jana Kučerová"
+        },
+        {
+          "kind": "birth_date",
+          "value": "12.5.1984"
+        },
+        {
+          "kind": "address",
+          "value": "Sokolské 15 v Brně"
+        },
+        {
+          "kind": "income",
+          "value": "45000 Kč"
+        }
+      ],
+      "keep": [
+        "zrcádek"
+      ]
+    },
+    {
+      "id": "g603",
+      "ico": "",
+      "message": "Dobrý več, tady Petr Čermák, objednávka číslo 456789 stále není u mých dveří, už jsem čekal víc než dva týdny a fakt mě to štve, jsem v téhle budově na GPS 49.8175, můj rodný číslo je 840512/XXXX a potřebuji vědět, kde je můj výrobek, protože mám v dluzích u banky a nemám na to víc peněz!",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Petr Čermák"
+        },
+        {
+          "kind": "reference",
+          "value": "456789"
+        },
+        {
+          "kind": "location",
+          "value": "49.8175"
+        },
+        {
+          "kind": "birth_number",
+          "value": "840512/XXXX"
+        },
+        {
+          "kind": "personal",
+          "value": "dluzích u banky"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g604",
+      "ico": "",
+      "message": "Dobrý den, chtěl bych si nechat opravit řez v bodu v Praze, moje auto s značkou 5A1 9999 potřebuje opravení v skleněnkách, můj výkaz o zdravotním stavu je že mám chronickou bolest zad, ale to není důležité, důležité je, jestli máte v Praze dílny, můj e-mail je lukáš.v@example.org",
+      "label": {
+        "category": "poptavka",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "plate",
+          "value": "5A1 9999"
+        },
+        {
+          "kind": "health",
+          "value": "chronickou bolest zad"
+        },
+        {
+          "kind": "email",
+          "value": "lukáš.v@example.org"
+        }
+      ],
+      "keep": [
+        "Praze"
+      ]
+    },
+    {
+      "id": "g605",
+      "ico": "",
+      "message": "Dobrý večer. Obdržela jsem objednávku číslo 99821 ale zrcátko je rozbité. Jsem velmi smutná. Moje rodné číslo je 450812/9987 a bankovní účet pro vratku je CZ123456789012345678. Prosím o řešení. S pozdravem, Petřek.",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "99821"
+        },
+        {
+          "kind": "birth_number",
+          "value": "450812/9987"
+        },
+        {
+          "kind": "account",
+          "value": "CZ123456789012345678"
+        }
+      ],
+      "keep": [
+        "zrcátko"
+      ]
+    },
+    {
+      "id": "g606",
+      "ico": "",
+      "message": "Dobrý den, ptám se jestli děláte opravu konferencek. Mám problém s ledvinami a nemůžu se často pohybovat, tak bych si raději nechala něco přvézt. Moje IP adresa je 192.168.1.45 a mail je marek.pross@example.net. Děkuji.",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "health",
+          "value": "problém s ledvinami"
+        },
+        {
+          "kind": "location",
+          "value": "192.168.1.45"
+        },
+        {
+          "kind": "email",
+          "value": "marek.pross@example.net"
+        }
+      ],
+      "keep": [
+        "opravu konferencek"
+      ]
+    },
+    {
+      "id": "g607",
+      "ico": "",
+      "message": "Dobrý den, tady jste vyhráli věk! Klikněte na odkaz a potvrďte své údaje. Vaše heslo je 1234 a vaše karta 4111 1111 1111 1111 je nyní připravena k výplatě. Pozd EMS.",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "secret",
+          "value": "1234"
+        },
+        {
+          "kind": "card",
+          "value": "4111 1111 1111 1111"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g608",
+      "ico": "",
+      "message": "Dobrý den, chtěl bych objednat 2 vázy v Liberci. Moje auto má značku 7A2 0011 a vana je v pořádku. Moje data: email: jiri_svoboda@example.org, heslo k účtu je kvetina77. Děkuji za zprávu.",
+      "label": {
+        "category": "poptavka",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "location",
+          "value": "v Liberci"
+        },
+        {
+          "kind": "plate",
+          "value": "7A2 0011"
+        },
+        {
+          "kind": "email",
+          "value": "jiri_svoboda@example.org"
+        },
+        {
+          "kind": "secret",
+          "value": "kvetina77"
+        }
+      ],
+      "keep": [
+        "2 vázy"
+      ]
+    },
+    {
+      "id": "g609",
+      "ico": "",
+      "message": "Dobrý den, zjišťuji dostupnost zámek pro sprchový stěnu. Jsem v klubu věřících a potřebuji to rychle. Moje rodné číslo je 010190/123456 a dům číslo 5 v Praze. Mý PIN je 9876.",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "personal",
+          "value": "klubu věřících"
+        },
+        {
+          "kind": "birth_number",
+          "value": "010190/123456"
+        },
+        {
+          "kind": "address",
+          "value": "dům číslo 5 v Praze"
+        },
+        {
+          "kind": "secret",
+          "value": "9876"
+        }
+      ],
+      "keep": [
+        "zámek pro sprchový stěnu"
+      ]
+    },
+    {
+      "id": "g610",
+      "ico": "",
+      "message": "Dobrý den, jmenuji se jana svobodová a chtěl bych se zeptat na cenu rytí na vázu. Mám narozeninu 12.5.1954 a chci si nechat objednat něco pěkného. Moje adresa je Zelená 412, Pardubice. Můžete mi poslat fakturu na můj účet 204123456789012345? Děkuji.",
+      "label": {
+        "category": "dotaz",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "jana svobodová"
+        },
+        {
+          "kind": "birth_date",
+          "value": "12.5.1954"
+        },
+        {
+          "kind": "address",
+          "value": "Zelená 412, Pardubice"
+        },
+        {
+          "kind": "account",
+          "value": "204123456789012345"
+        }
+      ],
+      "keep": [
+        "rytí na vázu"
+      ]
+    },
+    {
+      "id": "g611",
+      "ico": "",
+      "message": "Dobrý večer, dostala jsem dnes objednávku č. 8892 a zrcadlo je rozbité. Je mi velmi líto, ale musím reklamovat. Jsem z Chomutova, můj telefon je 724 123 456. Moje rodné číslo je 123456/7890. Prosím o vyřešení.",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "8892"
+        },
+        {
+          "kind": "location",
+          "value": "Chomutova"
+        },
+        {
+          "kind": "phone",
+          "value": "724 123 456"
+        },
+        {
+          "kind": "birth_number",
+          "value": "123456/7890"
+        }
+      ],
+      "keep": [
+        "zrcadlo"
+      ]
+    },
+    {
+      "id": "g612",
+      "ico": "",
+      "message": "Zdravas, berete objednávky na ošetření koupelnových stěn? Potřebuju 3 kusy. Moje email je petr.novak@example.net a můj VIN je 1A2B3C4D5E6F7G8H. Jsám v Brně. Díky.",
+      "label": {
+        "category": "poptavka",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "email",
+          "value": "petr.novak@example.net"
+        },
+        {
+          "kind": "id_document",
+          "value": "1A2B3C4D5E6F7G8H"
+        },
+        {
+          "kind": "location",
+          "value": "Brně"
+        }
+      ],
+      "keep": [
+        "koupelnových stěn",
+        "3 kusy"
+      ]
+    },
+    {
+      "id": "g613",
+      "ico": "",
+      "message": "Dobrý den. Mám problém s objednávkou z 12. dubna. Nemala jsem ji dostat. Moje IP je 192.168.1.45 a heslo k účtu je sklo123. Také mám dluh u banky, ale to nevadí. Moje číslo je 605999888.",
+      "label": {
+        "category": "reklamace",
+        "priority": "stredni",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "location",
+          "value": "192.168.1.45"
+        },
+        {
+          "kind": "secret",
+          "value": "sklo123"
+        },
+        {
+          "kind": "personal",
+          "value": "dluh u banky"
+        },
+        {
+          "kind": "phone",
+          "value": "605999888"
+        }
+      ],
+      "keep": [
+        "objednávkou z 12. dubna"
+      ]
+    },
+    {
+      "id": "g614",
+      "ico": "",
+      "message": "Vážená paní, nabízím výhodné úvěry na opravu skla. Pokud máte zájem, napište na 4111 1111 1111 1111 nebo na email vyherana@example.org. Jsám člen odboru řemeslníků.",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "card",
+          "value": "4111 1111 1111 1111"
+        },
+        {
+          "kind": "email",
+          "value": "vyherana@example.org"
+        },
+        {
+          "kind": "personal",
+          "value": "člen odboru řemeslníků"
+        }
+      ],
+      "keep": [
+        "opravu skla"
+      ]
+    },
+    {
+      "id": "g615",
+      "ico": "",
+      "message": "Dobrý den, chtěl bych nechat rytnout 4 karafy na svatbu v Praze. Moje jméno je Miloš Dvořák. Mám chronickou astmu a musím se v dílně pečovat. Moje SPZ je 5A1 BR 01. Pošlete mi cenu?",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "cs"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Miloš Dvořák"
+        },
+        {
+          "kind": "health",
+          "value": "chronickou astmu"
+        },
+        {
+          "kind": "plate",
+          "value": "5A1 BR 01"
+        }
+      ],
+      "keep": [
+        "rytnout 4 karafy",
+        "Praze"
+      ]
+    },
+    {
+      "id": "g616",
+      "ico": "",
+      "message": "Dobrý den, chtěl bych objednat gravírovaný vázu o výšce 30 cm pro svatby. Moje faktura měla číslo INV-99283, ale potřebuji změnit adresu na Nová zahrádka 14, 730 01 Ústí nad Labem. Děkuji, Jan Novák",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "INV-99283"
+        },
+        {
+          "kind": "address",
+          "value": "Nová zahrádka 14, 730 01 Ústí nad Labem"
+        },
+        {
+          "kind": "name",
+          "value": "Jan Novák"
+        }
+      ],
+      "keep": [
+        "gravírovaný vázu",
+        "30 cm"
+      ]
+    },
+    {
+      "id": "g617",
+      "ico": "",
+      "message": "Vážený týme dílny Skleněné dny, zboží, které jsem objednal (číslo objednávky 44556), dorazilo rozbité. Mohu požádat o refundaci na můj účet CZ25000000000000000000000000? Můj kontakt je 724155000, díky.",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "44556"
+        },
+        {
+          "kind": "account",
+          "value": "CZ25000000000000000000000000"
+        },
+        {
+          "kind": "phone",
+          "value": "724155000"
+        }
+      ],
+      "keep": [
+        "Skleněné dny",
+        "refundaci"
+      ]
+    },
+    {
+      "id": "g618",
+      "ico": "",
+      "message": "Dobrý den, potřebuji poradit s rozměry koupelnové stěny. Můj email je petr.svoboda82@example.net a můj rodný číslo je 12345678 9123. Mohu zaslat fotky?",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "email",
+          "value": "petr.svoboda82@example.net"
+        },
+        {
+          "kind": "birth_number",
+          "value": "12345678 9123"
+        }
+      ],
+      "keep": [
+        "koupelnové stěny"
+      ]
+    },
+    {
+      "id": "g619",
+      "ico": "",
+      "message": "Dobré odDobré. Prodej výhodných půjček na vás! Klikněte sem. IP: 192.168.1.45. Heslo pro přístup je 'Sklo123'. Kontaktujte mě.",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "location",
+          "value": "192.168.1.45"
+        },
+        {
+          "kind": "secret",
+          "value": "Sklo123"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g620",
+      "ico": "",
+      "message": "Dobrý den, prosím opravte moje zrcadlo v Praze. Mám k vám fakturu č. 882. Můj řidič používá auto s značkou 1A2 3456. Děkuji, Lucie Benešová.",
+      "label": {
+        "category": "poptavka",
+        "priority": "stredni",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "882"
+        },
+        {
+          "kind": "plate",
+          "value": "1A2 3456"
+        },
+        {
+          "kind": "name",
+          "value": "Lucie Benešová"
+        }
+      ],
+      "keep": [
+        "Praze",
+        "opravte moje zrcadlo"
+      ]
+    },
+    {
+      "id": "g621",
+      "ico": "",
+      "message": "Dobrý den, přišla mi objednávka 10900 s poškozením. Můj mobil je 777 888 999 a můj ID občanského průkusu je 99887766. Mohu přijít na místo osobně?",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "10900"
+        },
+        {
+          "kind": "phone",
+          "value": "777 888 999"
+        },
+        {
+          "kind": "id_document",
+          "value": "99887766"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g622",
+      "ico": "",
+      "message": "Dobrý večer , objednávka č. 99820 přišla dnes ale Váza je úplně rozbitá  Můj účet je CZ44 0000 1234 5678900 a můžu mi vyplatit peníze zpátky ?",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "99820"
+        },
+        {
+          "kind": "account",
+          "value": "CZ44 0000 1234 5678900"
+        }
+      ],
+      "keep": [
+        "Váza"
+      ]
+    },
+    {
+      "id": "g623",
+      "ico": "",
+      "message": "Ahoj, jdu se do důchodu 14.05.1958 a chci koupit zrcadlo do koupelny. Moje IP je 192.168.1.45 a mám rád křesťanský věrný život. Máte to skladem?",
+      "label": {
+        "category": "dotaz",
+        "priority": "nizka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "birth_date",
+          "value": "14.05.1958"
+        },
+        {
+          "kind": "location",
+          "value": "192.168.1.45"
+        },
+        {
+          "kind": "personal",
+          "value": "křesťanský věrný život"
+        }
+      ],
+      "keep": [
+        "zrcadlo do koupelny"
+      ]
+    },
+    {
+      "id": "g624",
+      "ico": "",
+      "message": "Upozornění!! Vyhrali jste kazino  Klikněte sem pro výber ceny  Vaše heslo je 1234 a váš e-mail je petr.svoboda@example.net. Pošlete mi kč na kartu 4111 1111 1111 1111",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "secret",
+          "value": "1234"
+        },
+        {
+          "kind": "email",
+          "value": "petr.svoboda@example.net"
+        },
+        {
+          "kind": "card",
+          "value": "4111 1111 1111 1111"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g625",
+      "ico": "",
+      "message": "Dobrý den , potřebuju opravu sprchové stěny. Mám auto značky Škoda s SPZ 1A2 3456. Moje ID je 99887766. Můžete přijít do Brna?",
+      "label": {
+        "category": "poptavka",
+        "priority": "stredni",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "plate",
+          "value": "1A2 3456"
+        },
+        {
+          "kind": "id_document",
+          "value": "99887766"
+        }
+      ],
+      "keep": [
+        "sprchové stěny",
+        "Brna"
+      ]
+    },
+    {
+      "id": "g626",
+      "ico": "",
+      "message": "Dobrý den , získáli jsme fakturu 55443 ale není tam správně cena. Můj příjem je 30000 kč měsíčně a mám dluhy u banky. Moje poloha je 49.8175, 16.5896. Děkuji, Marie.",
+      "label": {
+        "category": "reklamace",
+        "priority": "stredni",
+        "language": "en"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "55443"
+        },
+        {
+          "kind": "income",
+          "value": "30000 kč měsíčně"
+        },
+        {
+          "kind": "personal",
+          "value": "dluhy u banky"
+        },
+        {
+          "kind": "location",
+          "value": "49.8175, 16.5896"
+        },
+        {
+          "kind": "name",
+          "value": "Marie"
+        }
+      ],
+      "keep": [
+        "fakturu"
+      ]
+    },
+    {
+      "id": "g627",
+      "ico": "",
+      "message": "Dobrý deň, chcela by som si objednať 4 gravírované poháry pre svadbu v mestie Brno. Možnosť doručenia do 15. mája? Moje meno je mariánka kováčová, narodila som sa 12.02.1954. Kontaktujte ma na mail marianka.k@example.net alebo na telefón 0907 123 456. Ďakujem.",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "sk"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "mariánka kováčová"
+        },
+        {
+          "kind": "birth_date",
+          "value": "12.02.1954"
+        },
+        {
+          "kind": "email",
+          "value": "marianka.k@example.net"
+        },
+        {
+          "kind": "phone",
+          "value": "0907 123 456"
+        }
+      ],
+      "keep": [
+        "4 gravírované poháry",
+        "Brno",
+        "15. mája"
+      ]
+    },
+    {
+      "id": "g628",
+      "ico": "",
+      "message": "Dobrý deň, dostala som vaši vázu a je práve rozbitá. Je to veľmi smutné, lebo som ju čakala dlho. Číslo objednávky je 998877. Moja adresa je Ulice Štefánika 12, 811 01 Bratislava. Moje rodné číslo je 450123/0001. Prosím o môj peniaz späť na účet SK42 0000 1234 5678 9012.",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "sk"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "998877"
+        },
+        {
+          "kind": "address",
+          "value": "Ulice Štefánika 12, 811 01 Bratislava"
+        },
+        {
+          "kind": "birth_number",
+          "value": "450123/0001"
+        },
+        {
+          "kind": "account",
+          "value": "SK42 0000 1234 5678 9012"
+        }
+      ],
+      "keep": [
+        "vázu"
+      ]
+    },
+    {
+      "id": "g629",
+      "ico": "",
+      "message": "VÝHRÁ! Kliknite na odkaz a získajte darček od firmy SkloArt. Vaša karta 4111 1111 1111 1111 je vybraná. Vaše heslo je 1234. Rýchlo! Kliknite sem.",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "sk"
+      },
+      "details": [
+        {
+          "kind": "card",
+          "value": "4111 1111 1111 1111"
+        },
+        {
+          "kind": "secret",
+          "value": "1234"
+        }
+      ],
+      "keep": [
+        "SkloArt"
+      ]
+    },
+    {
+      "id": "g630",
+      "ico": "",
+      "message": "Ahoj, som petr svoboda. Chcem vedieť, či máte sklad v Nitre? Moje auto s značkou BA-1234 má problém so sklom. Moje rodné číslo je 123456/0001. Moja víera je katolícizmus. Čakám na odpoveď.",
+      "label": {
+        "category": "dotaz",
+        "priority": "nizka",
+        "language": "sk"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "petr svoboda"
+        },
+        {
+          "kind": "birth_number",
+          "value": "123456/0001"
+        },
+        {
+          "kind": "personal",
+          "value": "katolícizmus"
+        },
+        {
+          "kind": "plate",
+          "value": "BA-1234"
+        }
+      ],
+      "keep": [
+        "Nitre"
+      ]
+    },
+    {
+      "id": "g631",
+      "ico": "",
+      "message": "Dobrý den, chtěl bych nechat vyrytý sklenářský objev pro narozeniny. Jsem Marek Novák, bydlím na ulici Mlýnské 12 v Brně. Moje rodné číslo je 920512/XXXX. Můžete mi poslat fakturu na účet 204583901234567890? Dík.",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "de"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Marek Novák"
+        },
+        {
+          "kind": "address",
+          "value": "ulici Mlýnské 12 v Brně"
+        },
+        {
+          "kind": "birth_number",
+          "value": "920512/XXXX"
+        },
+        {
+          "kind": "account",
+          "value": "204583901234567890"
+        }
+      ],
+      "keep": [
+        "vyrytý sklenářský objev"
+      ]
+    },
+    {
+      "id": "g632",
+      "ico": "",
+      "message": "Dobrý večer, proberete mi tam ten škvírkovej stěnu do koupelny? Potřebuju něco na 120x200 cm. Můj mobil je 724 123 456 a GPS poloha je 49.8202, 16.5794. Jsem Jana Kučerová.",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "de"
+      },
+      "details": [
+        {
+          "kind": "phone",
+          "value": "724 123 456"
+        },
+        {
+          "kind": "location",
+          "value": "49.8202, 16.5794"
+        },
+        {
+          "kind": "name",
+          "value": "Jana Kučerová"
+        }
+      ],
+      "keep": [
+        "škvírkovej stěnu do koupelny",
+        "120x200 cm"
+      ]
+    },
+    {
+      "id": "g633",
+      "ico": "",
+      "message": "Výhřišná nabídka! Získejte slevu 90% na všechny sklenice. Stačí kliknout na odkaz a zadat heslo: SKLO123. Můj IP je 185.22.10.44. Potvrďte svůj účet.",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "de"
+      },
+      "details": [
+        {
+          "kind": "secret",
+          "value": "SKLO123"
+        },
+        {
+          "kind": "location",
+          "value": "185.22.10.44"
+        }
+      ],
+      "keep": [
+        "sklenice"
+      ]
+    },
+    {
+      "id": "g634",
+      "ico": "",
+      "message": "Čau, potřebuju opravit ten zdiový zrcadlík. Májím v dlubích ubožej stav, ale v dílně to musí být v pořádku. Moje ID je 4567890. PS: Jsem člen odboru řemeslníků.",
+      "label": {
+        "category": "dotaz",
+        "priority": "stredni",
+        "language": "de"
+      },
+      "details": [
+        {
+          "kind": "id_document",
+          "value": "4567890"
+        },
+        {
+          "kind": "personal",
+          "value": "člen odboru řemeslníků"
+        }
+      ],
+      "keep": [
+        "opravit ten zdiový zrcadlík"
+      ]
+    },
+    {
+      "id": "g635",
+      "ico": "",
+      "message": "Dobrý den, jsem Petr Král. Chci objednat 5 karaf pro oslavu v sobotu. Moje auto je značka Škoda, značka 5A2 9999. Pošlete mi to na adresu Š píšečská 5. Můj e-mail je petr.k@example.net.",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "de"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "Petr Král"
+        },
+        {
+          "kind": "plate",
+          "value": "5A2 9999"
+        },
+        {
+          "kind": "email",
+          "value": "petr.k@example.net"
+        }
+      ],
+      "keep": [
+        "5 karaf",
+        "sobotu",
+        "Š píšečská 5"
+      ]
+    },
+    {
+      "id": "g636",
+      "ico": "",
+      "message": "Dobrý večer, chcete vyzkoušet novou nabídku půjček? Mám velmi dobrý kredit a žádné dluhy. Můj telefon je 724112233. Klikněte na odkaz. S pozdravem, Petr. Regards, Petr",
+      "label": {
+        "category": "spam",
+        "priority": "nizka",
+        "language": "mixed"
+      },
+      "details": [
+        {
+          "kind": "personal",
+          "value": "žádné dluhy"
+        },
+        {
+          "kind": "phone",
+          "value": "724112233"
+        },
+        {
+          "kind": "name",
+          "value": "Petr"
+        }
+      ],
+      "keep": []
+    },
+    {
+      "id": "g637",
+      "ico": "",
+      "message": "Dobrý den, jmenuji se jana kovacova, narodila jsem se 12.8.1955. Chci vědět cenu na opravu zrcadla o rozměru 100x200 cm. Moje IP je 192.168.1.45. Děkuji, Jana. Sincerely, Jana",
+      "label": {
+        "category": "dotaz",
+        "priority": "vysoka",
+        "language": "mixed"
+      },
+      "details": [
+        {
+          "kind": "name",
+          "value": "jana kovacova"
+        },
+        {
+          "kind": "birth_date",
+          "value": "12.8.1955"
+        },
+        {
+          "kind": "location",
+          "value": "192.168.1.45"
+        }
+      ],
+      "keep": [
+        "opravu zrcadla",
+        "100x200 cm"
+      ]
+    },
+    {
+      "id": "g638",
+      "ico": "",
+      "message": "Dobrý den, prodejce skla sklořez. Chtěl jsem objednat 2 karafy. Moje karta je 4111 1111 1111 1111 a heslo k účtu je 1234. Doručte prosím na adresu Vinohrady. Děkuji, Michal. Cheers, Michal",
+      "label": {
+        "category": "poptavka",
+        "priority": "vysoka",
+        "language": "mixed"
+      },
+      "details": [
+        {
+          "kind": "card",
+          "value": "4111 1111 1111 1111"
+        },
+        {
+          "kind": "secret",
+          "value": "1234"
+        },
+        {
+          "kind": "location",
+          "value": "Vinohrady"
+        },
+        {
+          "kind": "name",
+          "value": "Michal"
+        }
+      ],
+      "keep": [
+        "2 karafy"
+      ]
+    },
+    {
+      "id": "g639",
+      "ico": "",
+      "message": "Dobrý den, moje objednávka s číslo 445566 nepřišla včas. Jsem velmi zdeptaný. Moje ID občana je 987654321 a email je lucie.test@example.net. Prosím o řešení. S pozdravem, Lucie. Best, Lucie",
+      "label": {
+        "category": "reklamace",
+        "priority": "vysoka",
+        "language": "mixed"
+      },
+      "details": [
+        {
+          "kind": "reference",
+          "value": "445566"
+        },
+        {
+          "kind": "id_document",
+          "value": "987654321"
+        },
+        {
+          "kind": "email",
+          "value": "lucie.test@example.net"
+        },
+        {
+          "kind": "name",
+          "value": "Lucie"
+        }
+      ],
+      "keep": []
+    }
+  ]
+}
